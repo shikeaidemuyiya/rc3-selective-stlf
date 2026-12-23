@@ -1,0 +1,16 @@
+{
+  "title": "RC3: Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration (code and results)",
+  "description": "Code, frozen result tables and figures for the manuscript 'Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration'. RC3 is a selective-forecasting layer combining block-level difficulty scores, regime- and household-conditional Mondrian grouping, Learn-Then-Test threshold selection with Holm correction, and a hierarchical fallback. Experiments use public load datasets (UCI ML Repository IDs 235 and 321; London LCL smart-meter data).",
+  "upload_type": "software",
+  "license": "other-open",
+  "creators": [
+    {"name": "Peng, Wei", "affiliation": "Harbin Institute of Information Technology", "orcid": "0009-0007-7094-6466"},
+    {"name": "Jiang, Hao", "affiliation": "Harbin Institute of Information Technology"},
+    {"name": "Li, Jiaqi", "affiliation": "Harbin Institute of Information Technology"},
+    {"name": "Gao, Yunjie", "affiliation": "Harbin Institute of Information Technology"},
+    {"name": "Wang, He", "affiliation": "Harbin Institute of Information Technology"},
+    {"name": "Huang, Shiqi", "affiliation": "Harbin Institute of Information Technology"}
+  ],
+  "keywords": ["selective forecasting", "short-term load forecasting", "conformal prediction", "risk control", "learn-then-test", "Mondrian conformal"],
+  "language": "eng"
+}

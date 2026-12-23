@@ -1,0 +1,194 @@
+{
+  "frozen_at": "2026-12-23 09:41:15",
+  "n_files": 47,
+  "files": {
+    "results\\tables\\m4_bootstrap_runs.csv": {
+      "sha256": "011f3902a2caefa5b098fab7e492d762c45a72edb7304060ae21f943f03fefc0",
+      "bytes": 194348
+    },
+    "results\\tables\\m4_bootstrap_summary.csv": {
+      "sha256": "b1db184174065091cc8334113e679e7e692f8bf1a793f730b30bb91ea1a323d0",
+      "bytes": 1317
+    },
+    "results\\tables\\m4_calibration_window.csv": {
+      "sha256": "0719304671e87b52f45c8bb32af3ab5161d389d6dedc590cc7f1cd7d46a891ff",
+      "bytes": 327022
+    },
+    "results\\tables\\m4_calibration_window_agg.csv": {
+      "sha256": "0f95aae747efe6476d47493cd33956167d1e395c7bf4631fbebfa22110ccf369",
+      "bytes": 4330
+    },
+    "results\\tables\\m4_dm_runs.csv": {
+      "sha256": "518466c6ed734a4ead2ac796316de64e9fc829ab7350966a342c0d8bd48a8a84",
+      "bytes": 93070
+    },
+    "results\\tables\\m4_dm_summary.csv": {
+      "sha256": "e1c681a93391a06ecd80edcffec6ceb12ba80e254643eeea0f80854bb8f0542b",
+      "bytes": 3352
+    },
+    "results\\tables\\m4_drift_quarters.csv": {
+      "sha256": "fac378104f2bbb58c1485e5c3389e0acb4c9f650657d984739f957e2a0e1cb08",
+      "bytes": 459425
+    },
+    "results\\tables\\m4_drift_quarters_agg.csv": {
+      "sha256": "4c3ee63e343ec0402a9fc8adc645f394bccf4af7c69b8b88efa9d7edd22b16ee",
+      "bytes": 5988
+    },
+    "results\\tables\\m4_fallback_runs.csv": {
+      "sha256": "a102ecf3b53b513befc120e3a51fa7af32d38433edb2b96c28c61b88961e4abf",
+      "bytes": 487488
+    },
+    "results\\tables\\m4_fallback_summary.csv": {
+      "sha256": "f03579925fef7e4430c9366293aea677bb0eb83b23dc6bafafb3a37c164a7376",
+      "bytes": 8511
+    },
+    "results\\tables\\m4_wilcoxon.csv": {
+      "sha256": "8189c9ad10b1b4f0be75e74433b740957b10ac7a11de1bdf73b28e86292454a2",
+      "bytes": 6089
+    },
+    "results\\tables\\m3_ablation.csv": {
+      "sha256": "ed35840297fe67d3ceb68d2936576c0abdee88848acba056fa52d9ae0edad52e",
+      "bytes": 12267
+    },
+    "results\\tables\\m3_ablation_auroc.csv": {
+      "sha256": "a253fa938cadebc47f098788c9354697fa03ddbaa4d5ce392a406e22c3beb4cc",
+      "bytes": 2044
+    },
+    "results\\tables\\m3_ablation_auroc_runs.csv": {
+      "sha256": "ed14970d8ebe26ac0664669436140f3792bcea84c35385a6f34601a2e5822474",
+      "bytes": 166937
+    },
+    "results\\tables\\m3_ablation_runs.csv": {
+      "sha256": "2bb2230e28336a3646dff10a7852a6dae7f05b230c11b44366e1600f67afcd2d",
+      "bytes": 774484
+    },
+    "results\\tables\\m3_cost_by_rho.csv": {
+      "sha256": "f153bf9aee420de0d6830399a2828745835294003de66546a4ff54fb09330e74",
+      "bytes": 90120
+    },
+    "results\\tables\\m3_cost_london_runs.csv": {
+      "sha256": "793183de7f70eed79555c59b2cef90cde54a70afe4321574e7f01210951c8804",
+      "bytes": 102991
+    },
+    "results\\tables\\m3_cost_summary.csv": {
+      "sha256": "4551cad5fcee8f1f6bef5b7bb6ef38faba5f2b40b480c1d0a109b60bcf9008e6",
+      "bytes": 13495
+    },
+    "results\\tables\\m3_cost_uci235_runs.csv": {
+      "sha256": "e06d546ef78c6ec457812532dc3a162c7fc3bf40196bbd076e1ac95f189352ef",
+      "bytes": 54808
+    },
+    "results\\tables\\m3_gate_auroc_by_hh.csv": {
+      "sha256": "6da04ed5d4ac1cf6ad60df52235c54616bbf62f624f95ed8c31bb436503967b8",
+      "bytes": 205041
+    },
+    "results\\tables\\m3_gate_auroc_pivot.csv": {
+      "sha256": "f67a400f85f4fc92b460b8a98af4c5079f8db9ae88c2bc4d500b3b4aa0b2ed0e",
+      "bytes": 868
+    },
+    "results\\tables\\m3_gate_auroc_summary.csv": {
+      "sha256": "ae9cfa95ef0db9ead2467c7b3fe8932204a990366c9f97e12eec7bb268f0bec1",
+      "bytes": 9891
+    },
+    "results\\tables\\m3_london_stats.csv": {
+      "sha256": "090022ffa4f3b1da37e19dda54b7ce56b5b21a786126b1c27de7b52550e90db9",
+      "bytes": 2516
+    },
+    "results\\tables\\m3_main_results.csv": {
+      "sha256": "86c203f8fe3ce0f807f16e714f524b858a0600a785842a117b72bf810fc0c138",
+      "bytes": 288081
+    },
+    "results\\tables\\m3_runs_long.csv": {
+      "sha256": "c83765e0da21ddd69aa068f9a1749f102db22ed1947a73e9331b8d487377e9b9",
+      "bytes": 7013838
+    },
+    "results\\tables\\m3_uci321_stats.csv": {
+      "sha256": "2b019a37417a8f07564106bc5303a9f55f70e914aab04e46566e9948500b9160",
+      "bytes": 30878
+    },
+    "results\\figures\\fig_m4_bootstrap.png": {
+      "sha256": "3ad2f6ce8ec42661eafe49d8bf6e506c16acbc87c21f6c79f2d90759ab03a79a",
+      "bytes": 43097
+    },
+    "results\\figures\\fig_m4_drift.png": {
+      "sha256": "d70fcea5c2df6ac36573430161b979b2121f4b8dc6f95b7d279c6605c1dfb562",
+      "bytes": 103105
+    },
+    "results\\figures\\fig_m4_failure_boundary.png": {
+      "sha256": "ffd0774c3e2d3d8ad0db6f02a7e5669c4a4d24f1d76c5596fdc738fa47a8570c",
+      "bytes": 50407
+    },
+    "results\\figures\\fig_m4_fallback.png": {
+      "sha256": "e8fe34ba92a3bf24f76ef608f61aba090015ddcb2eb176c1f7f2ddc1d31c650e",
+      "bytes": 69196
+    },
+    "results\\figures\\fig_m4_nominal_vs_empirical.png": {
+      "sha256": "0e8096f058d0b79e3caa2263f1afa6b5619bef071c7c042894ba0424df190cf7",
+      "bytes": 222898
+    },
+    "results\\figures\\fig_m3_cost.png": {
+      "sha256": "470d53e10fdcc7f0fd78c56b24b0eb28083df0ac9b126fe6cd32d6c1c420e9fa",
+      "bytes": 93305
+    },
+    "results\\figures\\fig_m3_horizon.png": {
+      "sha256": "39870b7c6368229dbb82a97018089b124fc45c412fde4dd9978b9c9dc23b52e8",
+      "bytes": 116309
+    },
+    "results\\figures\\fig_m3_household_risk.png": {
+      "sha256": "f9ae7ac6efea424ee4698f8f488e67eb80d64143315dcc7787f06cc24e948240",
+      "bytes": 55654
+    },
+    "results\\figures\\fig_m3_main_bars.png": {
+      "sha256": "d18607bd7b4889c24399aacebc04ce94412c0ee58709a79fcf92de39f18afdfe",
+      "bytes": 99165
+    },
+    "results\\figures\\fig_m3_risk_coverage.png": {
+      "sha256": "54bb63cba76f20801719337aee6571a7e3e91f79629424f9ddff64a657786120",
+      "bytes": 228964
+    },
+    "results\\figures\\fig_m2_core_matched.png": {
+      "sha256": "fd98e6288ef9b2a01f1cb9771565be9d87404d8032efcde1e3a90fd238956698",
+      "bytes": 124311
+    },
+    "results\\figures\\fig_m2_nominal_vs_empirical.png": {
+      "sha256": "8b1d82aa34833abc82f23772520b329ff225d563abff1ed4853ac63251533aa1",
+      "bytes": 137710
+    },
+    "results\\figures\\fig_m2_risk_coverage.png": {
+      "sha256": "f4e246c3dec7cb302f79550d45e46139076eefb80ce971fdbb4da562a1223966",
+      "bytes": 124745
+    },
+    "scripts\\m3.py": {
+      "sha256": "3e51261884d144596f96292c7274f58833dda3e60177abbeb689a4f20f4e20a3",
+      "bytes": 56890
+    },
+    "scripts\\m3_data.py": {
+      "sha256": "216d8ea046983299917234e7c1f5518ad8a7f06c8fac84c28b1cfd24830c540d",
+      "bytes": 3988
+    },
+    "scripts\\m4.py": {
+      "sha256": "589bac229e34fa6c3a6acb266f941877e0c98cdd333ff1464f97ebd35b91c8ff",
+      "bytes": 40432
+    },
+    "scripts\\rc3.py": {
+      "sha256": "eedeaf6c56ad0b515c0a88c5bb8cbc80291cf69592e7134e99a962572e1f0d7b",
+      "bytes": 14468
+    },
+    "scripts\\m1.py": {
+      "sha256": "e9aa12eedbf4614087061bf621329f3774a368c0a22416a19be0d71f41a2cc3c",
+      "bytes": 37211
+    },
+    "scripts\\m2.py": {
+      "sha256": "119a7f60348e573ede2c8a8fee6370a77f7417545e123dc6b7c05c5dd9a6a01b",
+      "bytes": 31823
+    },
+    "scripts\\data.py": {
+      "sha256": "0fa3b55c8589b63c64f93bd8649174d51fa809a78e463de66d2286a08faa6b19",
+      "bytes": 42815
+    },
+    "scripts\\models.py": {
+      "sha256": "4fd5693017ea97b569a15e9e94900d7253173413f97815d8f03a8c408cf3567a",
+      "bytes": 2918
+    }
+  }
+}

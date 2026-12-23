@@ -1,0 +1,14 @@
+dataset,item,key,value
+London_LCL,raw,rows_scanned,167932474
+London_LCL,raw,households_total,5566
+London_LCL,raw,households_eligible,364
+London_LCL,raw,reappear_after_finish,0
+London_LCL,window,start,2012-01-01 00:30:00
+London_LCL,window,end,2014-01-01 00:00:00
+London_LCL,window,days,731
+London_LCL,window,slots_halfhour,35088
+London_LCL,selected,n_households,40
+London_LCL,selected,missing_rate_max,2.8499772001823985e-05
+London_LCL,selected,mean_kwh_hh_median,0.219608373939991
+London_LCL,selected,zero_frac_median,0.0
+London_LCL,hourly,hours,17544

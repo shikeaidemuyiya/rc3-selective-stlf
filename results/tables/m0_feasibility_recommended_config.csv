@@ -1,0 +1,9 @@
+dataset,config,H,grouping,blocks_per_group_med,n_groups,n_direct,n_abstain,n_grid_points_ok_min,max_q_testable_min
+UCI235,12h + cal20% + n_min_total=100,1,global,560.0,1,1,0,28,0.95
+UCI235,12h + cal20% + n_min_total=100,1,halfday,280.0,2,2,0,27,0.95
+UCI235,12h + cal20% + n_min_total=100,1,daytype,280.0,2,2,0,26,0.95
+UCI235,12h + cal20% + n_min_total=100,1,halfday_x_daytype,140.0,4,2,0,26,0.95
+London_LCL,12h + cal25% + n_min_total=80,1,daytype,183.0,80,80,0,22,0.95
+London_LCL,12h + cal25% + n_min_total=80,1,global,366.0,40,40,0,28,0.95
+London_LCL,12h + cal25% + n_min_total=80,1,halfday,183.0,80,80,0,26,0.95
+London_LCL,12h + cal25% + n_min_total=80,1,halfday_x_daytype,91.5,160,80,0,24,0.95

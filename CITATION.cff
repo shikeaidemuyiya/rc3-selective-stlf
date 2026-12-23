@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the repository and the associated manuscript."
+title: "RC3: Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration (code and results)"
+type: software
+authors:
+  - family-names: Peng
+    given-names: Wei
+    email: weipeng@hrbiit.edu.cn
+    orcid: "https://orcid.org/0009-0007-7094-6466"
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+  - family-names: Jiang
+    given-names: Hao
+    email: jianghao@hrbiit.edu.cn
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+  - family-names: Li
+    given-names: Jiaqi
+    email: lijiaqihxc@163.com
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+  - family-names: Gao
+    given-names: Yunjie
+    email: hxcgaoyunjie@163.com
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+  - family-names: Wang
+    given-names: He
+    email: wh059872@163.com
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+  - family-names: Huang
+    given-names: Shiqi
+    email: chuyunmu1124@163.com
+    affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
+version: "1.0.0"
+date-released: "2026-12-23"
+keywords:
+  - selective forecasting
+  - short-term load forecasting
+  - conformal prediction
+  - risk control
+  - learn-then-test
+  - Mondrian conformal
