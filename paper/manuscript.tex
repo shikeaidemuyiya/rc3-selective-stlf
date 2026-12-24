@@ -1,7 +1,6 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{space}{xeCJK}
 \documentclass[
   11pt,
 ]{article}
@@ -19,18 +18,8 @@
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
-\usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{Times New Roman}
-  \ifXeTeX
-    \usepackage{xeCJK}
-    \setCJKmainfont[]{SimSun}
-  \fi
-  \ifLuaTeX
-    \usepackage[]{luatexja-fontspec}
-    \setmainjfont[]{SimSun}
-  \fi
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -76,7 +65,15 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-% LaTeX header for the AJSE manuscript PDF (review 34/35: compact tables, no orphan captions)
+% Engine-independent preamble additions for the portable manuscript.tex
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
 \usepackage{etoolbox}
 \usepackage{caption}
 \usepackage{needspace}
@@ -111,8 +108,8 @@ Shiqi Huang
 \textbf{Affiliation:} Harbin Institute of Information Technology, Harbin
 150025, China
 
-\textbf{Corresponding author:} Wei Peng (魏鹏), e-mail:
-weipeng@hrbiit.edu.cn, ORCID: 0009-0007-7094-6466
+\textbf{Corresponding author:} Wei Peng, e-mail: weipeng@hrbiit.edu.cn,
+ORCID: 0009-0007-7094-6466
 
 \textbf{E-mails:} weipeng@hrbiit.edu.cn (Wei Peng);
 jianghao@hrbiit.edu.cn (Hao Jiang); lijiaqihxc@163.com (Jiaqi Li);
@@ -131,21 +128,23 @@ regime and household. We ask whether that error rate can be controlled
 at a user-specified level while retaining useful coverage.
 
 \textbf{Methods.} A window is bad if its normalized MAE exceeds a
-tolerance τ; a difficulty score (quantile width, error predictor or
-volatility) ranks windows; 12 h or 24 h blocks are accepted if their
-block score \(s_B\) ≤ \(\lambda_g\), otherwise abstained to a fallback.
-Regime- and household-conditional thresholds \(\lambda_g\) are selected
-by Learn-Then-Test with binomial lower-tail p-values and Holm
-correction, with in-household parent-group fallback. We evaluate on
-UCI235, London (40 households) and UCI321 (30 households),
-\(H \in \{1, 24\}\), against always-accept, oracle, pooled Global-LTT,
-empirical and online CAP thresholds.
+tolerance \ensuremath{\tau}; a difficulty score (quantile width, error
+predictor or volatility) ranks windows; 12 h or 24 h blocks are accepted
+if their block score \(s_B\) \ensuremath{\le} \(\lambda_g\), otherwise
+abstained to a fallback. Regime- and household-conditional thresholds
+\(\lambda_g\) are selected by Learn-Then-Test with binomial lower-tail
+p-values and Holm correction, with in-household parent-group fallback.
+We evaluate on UCI235, London (40 households) and UCI321 (30
+households), \(H \in \{1, 24\}\), against always-accept, oracle, pooled
+Global-LTT, empirical and online CAP thresholds.
 
-\textbf{Results.} On London H=1, τ=40\%, test risk is 0.047/0.094 and
-household exceedance 5.8\%/5.8\% at α=0.10/0.20 (δ=0.10) with acceptance
-0.447/0.677, whereas empirical, pooled and CAP thresholds exceed α for
-18--56\% of households; on UCI321 H=24, τ=10\%, exceedance is 2.2--5.6\%
-versus 21--53\%. Quarter-level risk exceeds α under drift, and
+\textbf{Results.} On London H=1, \ensuremath{\tau}=40\%, test risk is
+0.047/0.094 and household exceedance 5.8\%/5.8\% at
+\ensuremath{\alpha}=0.10/0.20 (\ensuremath{\delta}=0.10) with acceptance
+0.447/0.677, whereas empirical, pooled and CAP thresholds exceed
+\ensuremath{\alpha} for 18--56\% of households; on UCI321 H=24,
+\ensuremath{\tau}=10\%, exceedance is 2.2--5.6\% versus 21--53\%.
+Quarter-level risk exceeds \ensuremath{\alpha} under drift, and
 cross-household calibration raises exceedance to 23.3\%.
 
 \textbf{Conclusion.} Accepted-set error rates can be controlled at
@@ -207,23 +206,26 @@ This paper makes four contributions:
 \tightlist
 \item
   \textbf{Problem formulation.} We define risk-controlled selective
-  STLF: given a tolerance τ on the window normalized MAE and a risk
-  level α, control the accepted-set conditional error rate
-  \(R_{\mathrm{sel}}(\lambda)\) = P(e \textgreater{} τ \textbar{} s ≤
-  \(\lambda\)) at level α with probability ≥ 1−δ, and report acceptance
-  (coverage), per-group risk, and the worst-group risk. Blocks, not
-  windows, are the decision unit, because the system accepts or rejects
-  a whole forecast block.
+  STLF: given a tolerance \ensuremath{\tau} on the window normalized MAE
+  and a risk level \ensuremath{\alpha}, control the accepted-set
+  conditional error rate \(R_{\mathrm{sel}}(\lambda)\) = P(e
+  \textgreater{} \ensuremath{\tau} \textbar{} s \ensuremath{\le}
+  \(\lambda\)) at level \ensuremath{\alpha} with probability
+  \ensuremath{\ge} 1\ensuremath{-}\ensuremath{\delta}, and report
+  acceptance (coverage), per-group risk, and the worst-group risk.
+  Blocks, not windows, are the decision unit, because the system accepts
+  or rejects a whole forecast block.
 \item
   \textbf{Method (RC3).} Regime- and household-conditional (Mondrian)
   calibration with LTT-selected thresholds: groups are defined by
-  ex-ante observable variables (half-day × day-type; household),
-  thresholds are selected on a score grid by binomial lower-tail tests
-  with Holm correction, small groups fall back to an in-household parent
-  group, and a household-level guarantee is obtained by calibrating per
-  household and aggregating afterwards. We add a cost analysis showing
-  that the operating risk level has the interpretation α* ≈ 1/(1+ρ) for
-  a false-accept to false-abstain cost ratio ρ.
+  ex-ante observable variables (half-day \ensuremath{\times} day-type;
+  household), thresholds are selected on a score grid by binomial
+  lower-tail tests with Holm correction, small groups fall back to an
+  in-household parent group, and a household-level guarantee is obtained
+  by calibrating per household and aggregating afterwards. We add a cost
+  analysis showing that the operating risk level has the interpretation
+  \ensuremath{\alpha}* \ensuremath{\approx} 1/(1+\ensuremath{\rho}) for
+  a false-accept to false-abstain cost ratio \ensuremath{\rho}.
 \item
   \textbf{Systematic evaluation.} Three public load datasets (UCI235
   single household, London Smart Meter 40 households, UCI321 30
@@ -309,22 +311,25 @@ is
 
 i.e.~the mean absolute error normalized by the mean load of the 24 h
 preceding the forecast origin. A window is \emph{bad} if \(e_t\)
-\textgreater{} τ for a tolerance
-\(\tau \in \{0.10, 0.20, 0.30, 0.40\}\). A difficulty score \(s_t\) ≥ 0
-is available at prediction time. The decision unit is a \emph{block} b
-of B consecutive windows (B=12 for H=1, B=24 for H=24, aligned to clock
-hours): the block score is \(s_B = \max_{t\in b} s_t\) and the block
-error is \(e_B = \mathrm{mean}_{t\in b} e_t\) (the mean rather than the
-max was chosen after a pilot showed that max-based block errors make τ ≤
-0.40 nearly always bad and force LTT to abstain; see the supplementary
-material).
+\textgreater{} \ensuremath{\tau} for a tolerance
+\(\tau \in \{0.10, 0.20, 0.30, 0.40\}\). A difficulty score \(s_t\)
+\ensuremath{\ge} 0 is available at prediction time. The decision unit is
+a \emph{block} b of B consecutive windows (B=12 for H=1, B=24 for H=24,
+aligned to clock hours): the block score is \(s_B = \max_{t\in b} s_t\)
+and the block error is \(e_B = \mathrm{mean}_{t\in b} e_t\) (the mean
+rather than the max was chosen after a pilot showed that max-based block
+errors make \ensuremath{\tau} \ensuremath{\le} 0.40 nearly always bad
+and force LTT to abstain; see the supplementary material).
 
 For a group g with threshold \(\lambda_g\), the decision rule accepts
-block b if \(s_B\) ≤ \(\lambda_g\) and otherwise abstains. The selective
-risk is \(R_{\mathrm{sel}}(\lambda)\) = P(\(e_B\) \textgreater{} τ
-\textbar{} \(s_B\) ≤ \(\lambda\)), and RC3 guarantees
-P(\(R_{\mathrm{sel}}(\hat{\lambda}_g)\) ≤ α) ≥ 1−δ for each group, under
-exchangeability of calibration and test blocks within the group.
+block b if \(s_B\) \ensuremath{\le} \(\lambda_g\) and otherwise
+abstains. The selective risk is \(R_{\mathrm{sel}}(\lambda)\) =
+P(\(e_B\) \textgreater{} \ensuremath{\tau} \textbar{} \(s_B\)
+\ensuremath{\le} \(\lambda\)), and RC3 guarantees
+P(\(R_{\mathrm{sel}}(\hat{\lambda}_g)\) \ensuremath{\le}
+\ensuremath{\alpha}) \ensuremath{\ge} 1\ensuremath{-}\ensuremath{\delta}
+for each group, under exchangeability of calibration and test blocks
+within the group.
 
 \subsubsection{3.2 Score}\label{score}
 
@@ -333,24 +338,26 @@ quantile head,
 \(s_t = \frac{1}{H}\sum_h (q_{90}-q_{10})/\mathrm{denom}\), where
 q10/q50/q90 are trained with the pinball loss and q50 is the point
 forecast; (ii) \textbf{err\_pred}: a gradient-boosted regressor trained
-on out-of-fold errors from 24 ex-ante features to predict log(e + 10⁻³);
-(iii) \textbf{disagree} and (iv) \textbf{ens\_var}: inter-backbone
-disagreement and ensemble variance; (v) \textbf{volatility} (reference
-gate): the normalized standard deviation of the last 24 h of load, used
-as a model-free control score in §5.1 and §5.4. On UCI235, err\_pred is
-the strongest block-level gate (AUROC 0.764 at H=1 τ=10\%, 0.767 at H=24
-τ=30\%), with q\_width close behind (0.738, 0.668); for the
-multi-household study we use q\_width because it requires no out-of-fold
-retraining (5× cost otherwise) and depends only on the forecaster's own
-quantile head.
+on out-of-fold errors from 24 ex-ante features to predict log(e +
+10\ensuremath{^{-}}\ensuremath{^3}); (iii) \textbf{disagree} and (iv)
+\textbf{ens\_var}: inter-backbone disagreement and ensemble variance;
+(v) \textbf{volatility} (reference gate): the normalized standard
+deviation of the last 24 h of load, used as a model-free control score
+in §5.1 and §5.4. On UCI235, err\_pred is the strongest block-level gate
+(AUROC 0.764 at H=1 \ensuremath{\tau}=10\%, 0.767 at H=24
+\ensuremath{\tau}=30\%), with q\_width close behind (0.738, 0.668); for
+the multi-household study we use q\_width because it requires no
+out-of-fold retraining (5\ensuremath{\times} cost otherwise) and depends
+only on the forecaster's own quantile head.
 
 \subsubsection{3.3 Regime- and household-conditional LTT
 (RC3)}\label{regime--and-household-conditional-ltt-rc3}
 
-\textbf{Groups.} For a single household, groups are half-day × day-type
-(AM/PM × weekday/weekend, 4 groups; H=1) or day-type (2 groups; H=24).
-For multiple households, groups are household × regime, with a household
-parent group (hh\textbar ALL). All grouping variables are ex-ante.
+\textbf{Groups.} For a single household, groups are half-day
+\ensuremath{\times} day-type (AM/PM \ensuremath{\times} weekday/weekend,
+4 groups; H=1) or day-type (2 groups; H=24). For multiple households,
+groups are household \ensuremath{\times} regime, with a household parent
+group (hh\textbar ALL). All grouping variables are ex-ante.
 
 \textbf{Threshold grid.} For each group, \(\Lambda_g\) is the grid of
 m=30 empirical quantiles (q05 to q95) of \(s_B\) over that group's
@@ -359,14 +366,16 @@ needs to be independent of the calibration labels.
 
 \textbf{Testing and selection.} For each \(\lambda\) \(\in\)
 \(\Lambda_g\), let \(n_\lambda\) be the number of calibration blocks in
-g with \(s_B\) ≤ \(\lambda\) and \(k_\lambda\) the number of bad blocks
-among them. The p-value is the binomial lower tail \(p_\lambda\) =
-P(Binom(\(n_\lambda\), α) ≤ \(k_\lambda\)). We apply Holm's correction
-at level δ across the grid and select \(\hat{\lambda}_g\) as the largest
-\(\lambda\) whose corrected p-value is significant; if the safe set is
-empty the group abstains. \(\lambda\) = −∞ (abstain) is always safe. For
-m=30, δ=0.10 (primary) and δ=0.05 (sensitivity),
-\(\alpha \in \{0.05, 0.10, 0.15, 0.20\}\).
+g with \(s_B\) \ensuremath{\le} \(\lambda\) and \(k_\lambda\) the number
+of bad blocks among them. The p-value is the binomial lower tail
+\(p_\lambda\) = P(Binom(\(n_\lambda\), \ensuremath{\alpha})
+\ensuremath{\le} \(k_\lambda\)). We apply Holm's correction at level
+\ensuremath{\delta} across the grid and select \(\hat{\lambda}_g\) as
+the largest \(\lambda\) whose corrected p-value is significant; if the
+safe set is empty the group abstains. \(\lambda\) =
+\ensuremath{-}\ensuremath{\infty} (abstain) is always safe. For m=30,
+\ensuremath{\delta}=0.10 (primary) and \ensuremath{\delta}=0.05
+(sensitivity), \(\alpha \in \{0.05, 0.10, 0.15, 0.20\}\).
 
 \textbf{Small groups and fallback.} If a group has fewer than
 \(n_{\min,\mathrm{total}}\) calibration blocks (100 for UCI235; 80 per
@@ -378,36 +387,46 @@ testable.
 
 \textbf{Guarantee (proposition).} If calibration and test blocks within
 group g are exchangeable and the grid is fixed independently of
-calibration labels, then with probability at least 1−δ over the
-calibration draw, \(R_{\mathrm{sel}}(\hat{\lambda}_g)\) ≤ α. Proof
-sketch: for each fixed \(\lambda\), the binomial lower-tail p-value is
-super-uniform under \(R_{\mathrm{sel}}(\lambda)\) \textgreater{} α; Holm
-controls the family-wise error over \(\Lambda_g\) at δ; the selected
-\(\hat{\lambda}_g\) therefore has \(R_{\mathrm{sel}}(\hat{\lambda}_g)\)
-≤ α with probability ≥ 1−δ. The guarantee is \emph{marginal} per (group,
-α, τ, backbone): it does not control the family-wise error across
-groups, households, or α values, and it does not hold conditionally on
-time. When exchangeability fails---temporal drift or cross-household
+calibration labels, then with probability at least
+1\ensuremath{-}\ensuremath{\delta} over the calibration draw,
+\(R_{\mathrm{sel}}(\hat{\lambda}_g)\) \ensuremath{\le}
+\ensuremath{\alpha}. Proof sketch: for each fixed \(\lambda\), the
+binomial lower-tail p-value is super-uniform under
+\(R_{\mathrm{sel}}(\lambda)\) \textgreater{} \ensuremath{\alpha}; Holm
+controls the family-wise error over \(\Lambda_g\) at
+\ensuremath{\delta}; the selected \(\hat{\lambda}_g\) therefore has
+\(R_{\mathrm{sel}}(\hat{\lambda}_g)\) \ensuremath{\le}
+\ensuremath{\alpha} with probability \ensuremath{\ge}
+1\ensuremath{-}\ensuremath{\delta}. The guarantee is \emph{marginal} per
+(group, \ensuremath{\alpha}, \ensuremath{\tau}, backbone): it does not
+control the family-wise error across groups, households, or
+\ensuremath{\alpha} values, and it does not hold conditionally on time.
+When exchangeability fails---temporal drift or cross-household
 mixing---the guarantee is not claimed and we measure the violation
 empirically (§5.8).
 
 \textbf{Cost interpretation.} Let \(c_{\mathrm{FA}}\) be the cost of
 accepting a bad block and \(c_{\mathrm{AB}}\) the cost of abstaining
 (fallback or manual review). With cost \(C(\lambda)\) =
-\(c_{\mathrm{FA}}\)·P(accept, bad) + \(c_{\mathrm{AB}}\)·P(abstain) =
-\(c_{\mathrm{AB}}\){[} ρ·acc·risk + (1−acc) {]}, ρ =
+\(c_{\mathrm{FA}}\)\ensuremath{\cdot}P(accept, bad) +
+\(c_{\mathrm{AB}}\)\ensuremath{\cdot}P(abstain) = \(c_{\mathrm{AB}}\){[}
+\ensuremath{\rho}\ensuremath{\cdot}acc\ensuremath{\cdot}risk +
+(1\ensuremath{-}acc) {]}, \ensuremath{\rho} =
 \(c_{\mathrm{FA}}\)/\(c_{\mathrm{AB}}\), the cost-optimal rule accepts
-when P(\(e_B\) \textgreater{} τ \textbar{} \(s_B\)) ≤ 1/(1+ρ). Hence,
-under the idealized cost model (where the decision is made on the true
-posterior risk), the practical operating rule is α* ≈ 1/(1+ρ): ρ=10 →
-0.091 ≈ α=0.10; ρ=50 → 0.020. RC3 at α ≈ α* approximates the
-oracle-optimal cost curve (§5.5).
+when P(\(e_B\) \textgreater{} \ensuremath{\tau} \textbar{} \(s_B\))
+\ensuremath{\le} 1/(1+\ensuremath{\rho}). Hence, under the idealized
+cost model (where the decision is made on the true posterior risk), the
+practical operating rule is \ensuremath{\alpha}* \ensuremath{\approx}
+1/(1+\ensuremath{\rho}): \ensuremath{\rho}=10 \ensuremath{\to} 0.091
+\ensuremath{\approx} \ensuremath{\alpha}=0.10; \ensuremath{\rho}=50
+\ensuremath{\to} 0.020. RC3 at \ensuremath{\alpha} \ensuremath{\approx}
+\ensuremath{\alpha}* approximates the oracle-optimal cost curve (§5.5).
 
 \textbf{Online layer (empirical).} As an empirical adaptive layer we
 implement a CAP-style online update of \(\lambda\) on the test stream
-(γ=0.05, only accepted blocks update the threshold). It is reported as a
-baseline, not as a guarantee: it has no finite-sample control under
-arbitrary drift.
+(\ensuremath{\gamma}=0.05, only accepted blocks update the threshold).
+It is reported as a baseline, not as a guarantee: it has no
+finite-sample control under arbitrary drift.
 
 \subsubsection{3.4 Fallback and system-level
 error}\label{fallback-and-system-level-error}
@@ -429,16 +448,18 @@ single household, 60/20/20 chronological split. (D2) London Smart Meter
 aggregated hourly, 17,544 h (2012-01-01 01:00 to 2014-01-01 00:00). (D3)
 UCI Electricity Load Diagrams 2011--2014 (ID 321): 370 clients at
 15-min, resampled hourly, window identical to London (17,544 h); 30
-clients selected by a fixed rule (zero fraction ≤ 0.02, mean ≥ 0.1 kW,
-closest to the median eligible mean, 314 eligible). Multi-household
-splits are 55/25/20; calibration is 25\% (4386 windows per household for
-H=1; ≈183 blocks of 24 h for H=24).
+clients selected by a fixed rule (zero fraction \ensuremath{\le} 0.02,
+mean \ensuremath{\ge} 0.1 kW, closest to the median eligible mean, 314
+eligible). Multi-household splits are 55/25/20; calibration is 25\%
+(4386 windows per household for H=1; \ensuremath{\approx}183 blocks of
+24 h for H=24).
 
 \textbf{Windows and blocks.} L=168 input hours; \(H \in \{1, 24\}\);
 training stride 1, calibration/test stride H; window nMAE denominator as
 in §3.1; standardization by training mean/std only. H=1: 12 h blocks
-(≈365 calibration and ≈292 test blocks per household); H=24: 24 h blocks
-(≈183 and ≈146).
+(\ensuremath{\approx}365 calibration and \ensuremath{\approx}292 test
+blocks per household); H=24: 24 h blocks (\ensuremath{\approx}183 and
+\ensuremath{\approx}146).
 
 \textbf{Backbones and training.} DLinear, TCN, LSTM; UCI235: 5 seeds
 (42--46), 40 epochs, batch 128, Adam 1e-3, point models and quantile
@@ -446,37 +467,40 @@ heads (q10/q50/q90); multi-household: one quantile-head model per
 (dataset, household, backbone, H), seed 42, 40 epochs, GPU batch 512
 (CPU 128 for DLinear), 420 runs in total (240 London + 180 UCI321).
 
-\textbf{Baselines.} always-accept; oracle (accept iff \(e_B\) ≤ τ);
-Global-LTT (all calibration blocks pooled, one \(\lambda\) for all
-households); empirical household threshold (largest \(\lambda\) with
-calibration risk ≤ α, no finite-sample correction); empirical pooled
+\textbf{Baselines.} always-accept; oracle (accept iff \(e_B\)
+\ensuremath{\le} \ensuremath{\tau}); Global-LTT (all calibration blocks
+pooled, one \(\lambda\) for all households); empirical household
+threshold (largest \(\lambda\) with calibration risk \ensuremath{\le}
+\ensuremath{\alpha}, no finite-sample correction); empirical pooled
 threshold; CAP-style online ACI; for UCI235 we also report empirical
 grouped thresholds (M2). For multi-household results, the primary
-grouping for evaluation of worst-group risk is household × regime. We
-also evaluate a CQR-style width-quantile gate: cqr\_gate accepts the
-narrowest (1−α) fraction of blocks using the (1−α)-quantile of
-calibration block widths per household, and cqr\_gate\_grouped applies
-the same rule per household × regime with the household threshold as
+grouping for evaluation of worst-group risk is household
+\ensuremath{\times} regime. We also evaluate a CQR-style width-quantile
+gate: cqr\_gate accepts the narrowest
+(1\ensuremath{-}\ensuremath{\alpha}) fraction of blocks using the
+(1\ensuremath{-}\ensuremath{\alpha})-quantile of calibration block
+widths per household, and cqr\_gate\_grouped applies the same rule per
+household \ensuremath{\times} regime with the household threshold as
 fallback; neither uses risk calibration or LTT (seed 42, §5.10).
 
 \textbf{Metrics.} Block risk (fraction of accepted blocks with \(e_B\)
-\textgreater{} τ), acceptance rate, household-level exceedance rate
-(fraction of households with test risk \textgreater{} α), worst-group
-risk, abstention rate, gate AUROC/AUPR, decision cost, system-level
-block error, and bootstrap confidence intervals (1000 resamples;
-across-unit and block/chunk bootstrap with 1-block, 1-day and 7-day
-chunks). Paired comparisons use Wilcoxon signed-rank with Holm
-correction; forecast accuracy comparisons use Diebold--Mariano tests
-with Newey--West HAC standard errors.
+\textgreater{} \ensuremath{\tau}), acceptance rate, household-level
+exceedance rate (fraction of households with test risk \textgreater{}
+\ensuremath{\alpha}), worst-group risk, abstention rate, gate
+AUROC/AUPR, decision cost, system-level block error, and bootstrap
+confidence intervals (1000 resamples; across-unit and block/chunk
+bootstrap with 1-block, 1-day and 7-day chunks). Paired comparisons use
+Wilcoxon signed-rank with Holm correction; forecast accuracy comparisons
+use Diebold--Mariano tests with Newey--West HAC standard errors.
 
 \textbf{Hyperparameters (frozen before test evaluation).} m=30, q05--q95
 grid; \(n_{\min}\)=30; \(n_{\min,\mathrm{total}}\)=100 (UCI235) / 80
-(multi-household); δ=0.10 primary, 0.05 sensitivity;
+(multi-household); \ensuremath{\delta}=0.10 primary, 0.05 sensitivity;
 \(\alpha \in \{0.05, 0.10, 0.15, 0.20\}\);
 \(\tau \in \{0.10, 0.20, 0.30, 0.40\}\); primary operating points:
-UCI235 H=1 τ=40\% \(\alpha \in \{0.10, 0.15, 0.20\}\); London H=1
-τ=40\%; UCI321 H=24 τ=10\% (H=1 τ=40\% is saturated and not
-informative).
+UCI235 H=1 \ensuremath{\tau}=40\% \(\alpha \in \{0.10, 0.15, 0.20\}\);
+London H=1 \ensuremath{\tau}=40\%; UCI321 H=24 \ensuremath{\tau}=10\%
+(H=1 \ensuremath{\tau}=40\% is saturated and not informative).
 
 \textbf{Reproducibility and computing environment.} All experiments ran
 locally on a single workstation (Intel Core i9-12900, 24 threads; 64 GB
@@ -492,63 +516,72 @@ manifest (47 files) is distributed with the code.
 \subsubsection{5.1 Gating quality}\label{gating-quality}
 
 On UCI235, err\_pred is the best block-level gate (AUROC 0.764 at H=1
-τ=10\%; 0.767 at H=24 τ=30\%), followed by q\_width (0.738; 0.668), with
-disagreement 0.746/0.652 and volatility 0.500. On multi-household data,
-q\_width block-level AUROC is 0.824--0.851 on London H=1, 0.679--0.827
-on London H=24, 0.707--0.986 on UCI321 H=1 and 0.625--0.740 on UCI321
-H=24 (window-level AUROC is lower, 0.58--0.83, because block aggregation
-denoises the score). The gate is therefore informative at the block
-level for all datasets except UCI321 H=24 at τ=10\% (0.625), which we
-report as a limitation.
+\ensuremath{\tau}=10\%; 0.767 at H=24 \ensuremath{\tau}=30\%), followed
+by q\_width (0.738; 0.668), with disagreement 0.746/0.652 and volatility
+0.500. On multi-household data, q\_width block-level AUROC is
+0.824--0.851 on London H=1, 0.679--0.827 on London H=24, 0.707--0.986 on
+UCI321 H=1 and 0.625--0.740 on UCI321 H=24 (window-level AUROC is lower,
+0.58--0.83, because block aggregation denoises the score). The gate is
+therefore informative at the block level for all datasets except UCI321
+H=24 at \ensuremath{\tau}=10\% (0.625), which we report as a limitation.
 
 \subsubsection{5.2 UCI235: risk control on a single
 household}\label{uci235-risk-control-on-a-single-household}
 
-At H=1, τ=40\%, δ=0.10, RC3 accepts 9.3\%/30.5\%/34.9\% of blocks at
-α=0.10/0.15/0.20 with test risk 0.067/0.113/0.149 and zero exceedances
-across the 15 (backbone, seed) runs. Empirical grouped thresholds at
-α=0.10 accept 32.9\% with risk 0.130 and exceed α in 15/15 runs;
-empirical global thresholds have worst-group risk 0.196 (80\% of runs
-exceed); CAP has worst-group risk 0.334 (100\% exceed); Global-LTT at
-α=0.20 has worst-group risk 0.298 (40\% exceed). At matched acceptance
+At H=1, \ensuremath{\tau}=40\%, \ensuremath{\delta}=0.10, RC3 accepts
+9.3\%/30.5\%/34.9\% of blocks at \ensuremath{\alpha}=0.10/0.15/0.20 with
+test risk 0.067/0.113/0.149 and zero exceedances across the 15
+(backbone, seed) runs. Empirical grouped thresholds at
+\ensuremath{\alpha}=0.10 accept 32.9\% with risk 0.130 and exceed
+\ensuremath{\alpha} in 15/15 runs; empirical global thresholds have
+worst-group risk 0.196 (80\% of runs exceed); CAP has worst-group risk
+0.334 (100\% exceed); Global-LTT at \ensuremath{\alpha}=0.20 has
+worst-group risk 0.298 (40\% exceed). At matched acceptance
 (interpolated risk--coverage curves), the worst-group risk of RC3 is
-0.113/0.149 at α=0.15/0.20 versus 0.240/0.259 (empirical grouped) and
-0.269/0.301 (empirical global). At H=24, with only 259 day blocks,
-Holm-LTT certifies nothing for α ≤ 0.15 and only 5/15 runs at α=0.20
+0.113/0.149 at \ensuremath{\alpha}=0.15/0.20 versus 0.240/0.259
+(empirical grouped) and 0.269/0.301 (empirical global). At H=24, with
+only 259 day blocks, Holm-LTT certifies nothing for \ensuremath{\alpha}
+\ensuremath{\le} 0.15 and only 5/15 runs at \ensuremath{\alpha}=0.20
 (acceptance 0.058, risk 0.136), while empirical and CAP thresholds
-exceed α in 47--100\% of runs. For τ ≤ 30\% RC3 abstains entirely on
-UCI235. Window-level (descriptive) risk is 0.22--0.25, much higher than
-block-level risk; block risk is lower mainly because \(e_B\) averages H
-window errors (variance reduction), not because blocks are intrinsically
-easier. The decision unit is the block because the system accepts or
-abstains on whole blocks, i.e.~on one operational decision (a 12 h
-dispatch window at H=1 or a 24 h day-ahead nomination at H=24).
+exceed \ensuremath{\alpha} in 47--100\% of runs. For \ensuremath{\tau}
+\ensuremath{\le} 30\% RC3 abstains entirely on UCI235. Window-level
+(descriptive) risk is 0.22--0.25, much higher than block-level risk;
+block risk is lower mainly because \(e_B\) averages H window errors
+(variance reduction), not because blocks are intrinsically easier. The
+decision unit is the block because the system accepts or abstains on
+whole blocks, i.e.~on one operational decision (a 12 h dispatch window
+at H=1 or a 24 h day-ahead nomination at H=24).
 
 \subsubsection{5.3 Multi-household: per-household
 guarantees}\label{multi-household-per-household-guarantees}
 
-\textbf{London H=1, τ=40\%, δ=0.10.} At α=0.10/0.20, RC3 has test risk
-0.047/0.094, household-level exceedance rate 5.8\%/5.8\% (≤ δ=0.10),
-acceptance 0.447/0.677, and abstention rate 19.2\%/3.3\% (Table 2).
-Every unguaranteed baseline violates systematically: empirical household
-31.7\%/18.3\%, empirical pooled 36.7\%/35.8\%, Global-LTT 35.0\%/35.8\%,
-CAP online 42.5\%/20.0\% (and CAP's mean risk 0.102/0.152 exceeds α=0.10
-at α=0.10). At τ=20\% (harder), RC3 has risk 0.040 and exceedance 0\% at
-α=0.10 with acceptance 0.051 (83\% of households abstain entirely),
-while CAP has risk 0.331 and 80\% exceedance and empirical household
-24.2\% exceedance. At H=24, τ=40\%, RC3 exceedance is 2.5\%/4.2\% at
-α=0.10/0.20 with acceptance 0.084/0.242; empirical pooled exceeds
-52.5\%/59.2\%, Global-LTT 22.5\%/49.2\%, CAP 85.0\%/62.5\%. Fig. 2 plots
-test block risk against acceptance over the α grid, and Fig. 3 shows the
+\textbf{London H=1, \ensuremath{\tau}=40\%, \ensuremath{\delta}=0.10.}
+At \ensuremath{\alpha}=0.10/0.20, RC3 has test risk 0.047/0.094,
+household-level exceedance rate 5.8\%/5.8\% (\ensuremath{\le}
+\ensuremath{\delta}=0.10), acceptance 0.447/0.677, and abstention rate
+19.2\%/3.3\% (Table 2). Every unguaranteed baseline violates
+systematically: empirical household 31.7\%/18.3\%, empirical pooled
+36.7\%/35.8\%, Global-LTT 35.0\%/35.8\%, CAP online 42.5\%/20.0\% (and
+CAP's mean risk 0.102/0.152 exceeds \ensuremath{\alpha}=0.10 at
+\ensuremath{\alpha}=0.10). At \ensuremath{\tau}=20\% (harder), RC3 has
+risk 0.040 and exceedance 0\% at \ensuremath{\alpha}=0.10 with
+acceptance 0.051 (83\% of households abstain entirely), while CAP has
+risk 0.331 and 80\% exceedance and empirical household 24.2\%
+exceedance. At H=24, \ensuremath{\tau}=40\%, RC3 exceedance is
+2.5\%/4.2\% at \ensuremath{\alpha}=0.10/0.20 with acceptance
+0.084/0.242; empirical pooled exceeds 52.5\%/59.2\%, Global-LTT
+22.5\%/49.2\%, CAP 85.0\%/62.5\%. Fig. 2 plots test block risk against
+acceptance over the \ensuremath{\alpha} grid, and Fig. 3 shows the
 per-household risk distributions; RC3 stays below the target while the
 unguaranteed baselines sit above it.
 
-\textbf{UCI321.} At H=1 τ=40\% the problem is saturated (always-accept
-risk 0.000--0.003); at τ=10\%, RC3 has risk 0.017/0.019 and 0\%
-exceedance at α=0.10/0.20 with acceptance 0.835/0.881, while pooled
-empirical/Global-LTT accept 0.948 with worst-household risk 0.133 and
-4.4\% exceedance, and CAP has risk 0.041 and 7.8\% exceedance. At H=24
-τ=10\% (always-accept risk 0.151), RC3 has risk 0.057/0.076, exceedance
+\textbf{UCI321.} At H=1 \ensuremath{\tau}=40\% the problem is saturated
+(always-accept risk 0.000--0.003); at \ensuremath{\tau}=10\%, RC3 has
+risk 0.017/0.019 and 0\% exceedance at \ensuremath{\alpha}=0.10/0.20
+with acceptance 0.835/0.881, while pooled empirical/Global-LTT accept
+0.948 with worst-household risk 0.133 and 4.4\% exceedance, and CAP has
+risk 0.041 and 7.8\% exceedance. At H=24 \ensuremath{\tau}=10\%
+(always-accept risk 0.151), RC3 has risk 0.057/0.076, exceedance
 5.6\%/2.2\% and acceptance 0.326/0.680, whereas empirical
 pooled/Global-LTT exceed 36.7\%/21.1\% (worst-household risk 1.000) and
 CAP 53.3\%/34.4\% (risk 0.275/0.244). Pooled thresholds therefore fail
@@ -557,104 +590,127 @@ regime problem.
 
 \textbf{Horizons and sample size.} H=24 is limited by sample size (183
 calibration blocks per household): Holm-LTT certifies few groups and
-abstains for 68--98\% of households at α ≤ 0.20; per-household LTT still
-improves over the single-household M2 setting (acceptance 0.242 vs 0.058
-on UCI235 at α=0.20). Extending calibration or pooling households
-hierarchically is the natural next step. Fig. 4 compares nominal α with
-empirical test risk: RC3 remains below the diagonal in all panels,
-whereas the baselines cross it for α ≥ 0.10.
+abstains for 68--98\% of households at \ensuremath{\alpha}
+\ensuremath{\le} 0.20; per-household LTT still improves over the
+single-household M2 setting (acceptance 0.242 vs 0.058 on UCI235 at
+\ensuremath{\alpha}=0.20). Extending calibration or pooling households
+hierarchically is the natural next step. Fig. 4 compares nominal
+\ensuremath{\alpha} with empirical test risk: RC3 remains below the
+diagonal in all panels, whereas the baselines cross it for
+\ensuremath{\alpha} \ensuremath{\ge} 0.10.
 
 \subsubsection{5.4 Ablations}\label{ablations}
 
-On London H=1 τ=40\% (Table 3): (i) \textbf{Fallback rule is the largest
-lever on worst-group risk}: replacing small-group inheritance of the
-parent threshold with abstention (nofb) reduces worst-group exceedance
-from 0.358/0.408 to 0.058/0.100 (≤δ) at α=0.10/0.20, at a coverage cost
-of 0.447→0.299 and 0.677→0.466. (ii) Grouping (household × regime) vs
-household-only: coverage −0.077/−0.061, household exceedance 0.058 vs
-0.033 (α=0.10) / 0.058 vs 0.100 (α=0.20), worst-group exceedance 0.358
-vs 0.417; grouping buys worst-group protection at a coverage cost. (iii)
-Score: q\_width block AUROC 0.836 vs volatility 0.632; RC3 acceptance
-0.447 vs 0.316. (iv) Block length 12 h vs 24 h: 0.447 vs 0.426. (v) m=10
-vs 30: 0.475 vs 0.447, i.e.~FWER control is insensitive to grid size.
+On London H=1 \ensuremath{\tau}=40\% (Table 3): (i) \textbf{Fallback
+rule is the largest lever on worst-group risk}: replacing small-group
+inheritance of the parent threshold with abstention (nofb) reduces
+worst-group exceedance from 0.358/0.408 to 0.058/0.100
+(\ensuremath{\le}\ensuremath{\delta}) at \ensuremath{\alpha}=0.10/0.20,
+at a coverage cost of 0.447\ensuremath{\to}0.299 and
+0.677\ensuremath{\to}0.466. (ii) Grouping (household \ensuremath{\times}
+regime) vs household-only: coverage
+\ensuremath{-}0.077/\ensuremath{-}0.061, household exceedance 0.058 vs
+0.033 (\ensuremath{\alpha}=0.10) / 0.058 vs 0.100
+(\ensuremath{\alpha}=0.20), worst-group exceedance 0.358 vs 0.417;
+grouping buys worst-group protection at a coverage cost. (iii) Score:
+q\_width block AUROC 0.836 vs volatility 0.632; RC3 acceptance 0.447 vs
+0.316. (iv) Block length 12 h vs 24 h: 0.447 vs 0.426. (v) m=10 vs 30:
+0.475 vs 0.447, i.e.~FWER control is insensitive to grid size.
 
 \subsubsection{5.5 Decision cost}\label{decision-cost}
 
-Table 4 reports the expected cost \(C(\rho)\) = ρ·acc·risk + (1−acc). On
-UCI235 H=1 τ=40\% (err\_pred, 3 backbones × 5 seeds), at ρ=10 RC3
-(α=0.10) has cost 0.969 versus oracle-optimal 0.867, calibration-optimal
-0.908, empirical global 0.932 and always-accept 3.293; at ρ=50, 1.219
-versus 0.925, 0.962, 1.671 and 16.47. On London H=1 τ=40\% (q\_width,
-TCN, 40 households), at ρ=10 RC3 (α=0.10) has cost 0.705 versus oracle
-0.595, empirical household 0.914 and always-accept 2.095; at ρ=50, 1.346
-versus 0.744, 3.363 and 10.47. RC3 is close to the oracle at high ρ and
+Table 4 reports the expected cost \(C(\rho)\) =
+\ensuremath{\rho}\ensuremath{\cdot}acc\ensuremath{\cdot}risk +
+(1\ensuremath{-}acc). On UCI235 H=1 \ensuremath{\tau}=40\% (err\_pred, 3
+backbones \ensuremath{\times} 5 seeds), at \ensuremath{\rho}=10 RC3
+(\ensuremath{\alpha}=0.10) has cost 0.969 versus oracle-optimal 0.867,
+calibration-optimal 0.908, empirical global 0.932 and always-accept
+3.293; at \ensuremath{\rho}=50, 1.219 versus 0.925, 0.962, 1.671 and
+16.47. On London H=1 \ensuremath{\tau}=40\% (q\_width, TCN, 40
+households), at \ensuremath{\rho}=10 RC3 (\ensuremath{\alpha}=0.10) has
+cost 0.705 versus oracle 0.595, empirical household 0.914 and
+always-accept 2.095; at \ensuremath{\rho}=50, 1.346 versus 0.744, 3.363
+and 10.47. RC3 is close to the oracle at high \ensuremath{\rho} and
 clearly better than unguaranteed empirical thresholds, but
-over-conservative at low ρ (ρ ≤ 2), where always-accept is nearly
-optimal. The practical rule is to set α ≈ 1/(1+ρ). Fig. 5 plots the cost
-curves \(C(\rho)\): RC3 approaches the oracle optimum for ρ ≥ 10 and is
-over-conservative for ρ ≤ 2.
+over-conservative at low \ensuremath{\rho} (\ensuremath{\rho}
+\ensuremath{\le} 2), where always-accept is nearly optimal. The
+practical rule is to set \ensuremath{\alpha} \ensuremath{\approx}
+1/(1+\ensuremath{\rho}). Fig. 5 plots the cost curves \(C(\rho)\): RC3
+approaches the oracle optimum for \ensuremath{\rho} \ensuremath{\ge} 10
+and is over-conservative for \ensuremath{\rho} \ensuremath{\le} 2.
 
 \subsubsection{5.6 End-to-end fallback}\label{end-to-end-fallback}
 
-Table 5 reports system-level block error for six dataset × horizon
-combinations. Accepted-block model error is 12--33\% lower than
-all-block model error (e.g.~London H=1 α=0.10: 0.203 vs 0.298; UCI235
-H=1: 0.249 vs 0.359), confirming that the gate removes hard blocks. At
-H=1, however, all three fallbacks are worse than the model (UCI235:
-0.536/0.405/0.784 vs 0.359; London: 0.459/0.355/0.595 vs 0.298), so
-abstention plus fallback increases system error by +0.003 to +0.041
-relative to always-accept. At H=24, persistence (0.412 UCI235, 0.367
-London) is better than the model (0.464, 0.378), and RC3 at α=0.20 with
-persistence reduces system error by −0.054/−0.014/−0.005. RC3 is thus a
-risk-control layer, not an accuracy-improvement layer; system-level
+Table 5 reports system-level block error for six dataset
+\ensuremath{\times} horizon combinations. Accepted-block model error is
+12--33\% lower than all-block model error (e.g.~London H=1
+\ensuremath{\alpha}=0.10: 0.203 vs 0.298; UCI235 H=1: 0.249 vs 0.359),
+confirming that the gate removes hard blocks. At H=1, however, all three
+fallbacks are worse than the model (UCI235: 0.536/0.405/0.784 vs 0.359;
+London: 0.459/0.355/0.595 vs 0.298), so abstention plus fallback
+increases system error by +0.003 to +0.041 relative to always-accept. At
+H=24, persistence (0.412 UCI235, 0.367 London) is better than the model
+(0.464, 0.378), and RC3 at \ensuremath{\alpha}=0.20 with persistence
+reduces system error by
+\ensuremath{-}0.054/\ensuremath{-}0.014/\ensuremath{-}0.005. RC3 is thus
+a risk-control layer, not an accuracy-improvement layer; system-level
 gains require a fallback that is competitive on hard blocks. Fig. 6
 shows the system-level errors of the three fallbacks.
 
 \subsubsection{5.7 Drift and the failure boundary of the
 guarantee}\label{drift-and-the-failure-boundary-of-the-guarantee}
 
-\textbf{Quarter-level drift.} On UCI235 H=1 τ=40\%, RC3 risk by test
-quarter is 0.034/0.059/0.107/0.085 at α=0.10 (Q3 exceeds α) and
-0.107/0.085/0.181/0.227 at α=0.20 (Q4 exceeds α). On UCI321 H=24 τ=10\%,
-always-accept risk rises from 0.083 (Q2) to 0.257 (Q4), and RC3 α=0.10
-rises to 0.163 in Q4. London is stable (H=1 α=0.10: 0.039--0.060; H=24:
-0.041--0.072). \textbf{Reduced calibration.} With one quarter of the
-calibration blocks (≈91), the guarantee still holds (exceedance
-0--2.5\%) but coverage falls (London H=1 0.447→0.20--0.27; H=24 and
-UCI235 abstain because the quarter has fewer than
-\(n_{\min,\mathrm{total}}\) blocks). \textbf{Cross-household mismatch.}
-Applying a donor household's threshold to a target household raises
-exceedance to 23.3\% (London H=1, risk 0.101 vs 0.047) and 12.2\%
-(UCI321 H=24, risk 0.120 vs 0.055), and risk to 0.248 on London H=24 (vs
-0.055). Per-household calibration is therefore necessary, not cosmetic.
-Table 6 collects the quarter-level risk, reduced-calibration and
-cross-household mismatch results; Fig. 7 shows the quarter-level drift
-and Fig. 8 the exceedance under reduced and mismatched calibration.
+\textbf{Quarter-level drift.} On UCI235 H=1 \ensuremath{\tau}=40\%, RC3
+risk by test quarter is 0.034/0.059/0.107/0.085 at
+\ensuremath{\alpha}=0.10 (Q3 exceeds \ensuremath{\alpha}) and
+0.107/0.085/0.181/0.227 at \ensuremath{\alpha}=0.20 (Q4 exceeds
+\ensuremath{\alpha}). On UCI321 H=24 \ensuremath{\tau}=10\%,
+always-accept risk rises from 0.083 (Q2) to 0.257 (Q4), and RC3
+\ensuremath{\alpha}=0.10 rises to 0.163 in Q4. London is stable (H=1
+\ensuremath{\alpha}=0.10: 0.039--0.060; H=24: 0.041--0.072).
+\textbf{Reduced calibration.} With one quarter of the calibration blocks
+(\ensuremath{\approx}91), the guarantee still holds (exceedance
+0--2.5\%) but coverage falls (London H=1
+0.447\ensuremath{\to}0.20--0.27; H=24 and UCI235 abstain because the
+quarter has fewer than \(n_{\min,\mathrm{total}}\) blocks).
+\textbf{Cross-household mismatch.} Applying a donor household's
+threshold to a target household raises exceedance to 23.3\% (London H=1,
+risk 0.101 vs 0.047) and 12.2\% (UCI321 H=24, risk 0.120 vs 0.055), and
+risk to 0.248 on London H=24 (vs 0.055). Per-household calibration is
+therefore necessary, not cosmetic. Table 6 collects the quarter-level
+risk, reduced-calibration and cross-household mismatch results; Fig. 7
+shows the quarter-level drift and Fig. 8 the exceedance under reduced
+and mismatched calibration.
 
 \subsubsection{5.8 Statistical tests}\label{statistical-tests}
 
 Across-unit bootstrap 95\% CIs (1000 resamples) for RC3 risk: London H=1
-α=0.10: 0.048 {[}0.039, 0.058{]}, α=0.20: 0.094 {[}0.083, 0.108{]};
-London H=24 α=0.20: 0.116 {[}0.090, 0.147{]}; UCI321 H=24 α=0.10: 0.055
-{[}0.043, 0.068{]}, α=0.20: 0.075 {[}0.063, 0.088{]}; UCI321 H=1 α=0.10:
-0.017 {[}0.014, 0.021{]}; UCI235 H=1: 0.066/0.113/0.149 {[}0.045,
-0.085{]}/{[}0.103, 0.122{]}/{[}0.141, 0.157{]}. Exceedance-rate CIs have
-upper bounds ≤ 0.111, compatible with δ=0.10. Per-run block-bootstrap CI
+\ensuremath{\alpha}=0.10: 0.048 {[}0.039, 0.058{]},
+\ensuremath{\alpha}=0.20: 0.094 {[}0.083, 0.108{]}; London H=24
+\ensuremath{\alpha}=0.20: 0.116 {[}0.090, 0.147{]}; UCI321 H=24
+\ensuremath{\alpha}=0.10: 0.055 {[}0.043, 0.068{]},
+\ensuremath{\alpha}=0.20: 0.075 {[}0.063, 0.088{]}; UCI321 H=1
+\ensuremath{\alpha}=0.10: 0.017 {[}0.014, 0.021{]}; UCI235 H=1:
+0.066/0.113/0.149 {[}0.045, 0.085{]}/{[}0.103, 0.122{]}/{[}0.141,
+0.157{]}. Exceedance-rate CIs have upper bounds \ensuremath{\le} 0.111,
+compatible with \ensuremath{\delta}=0.10. Per-run block-bootstrap CI
 widths are insensitive to chunk length (1 block / 1 day / 7 days: median
-widths differ by ≤0.02). Wilcoxon signed-rank tests (Holm within family)
-show RC3 has significantly lower risk than empirical household,
-Global-LTT, empirical pooled and CAP in all settings (median differences
-−0.006 to −0.068, p\_holm \textless{} 0.05) except UCI321 H=24 versus
-empirical household (p\_holm = 0.45/0.93, median difference 0), and
-significantly lower acceptance (median difference −0.003 to −0.692).
+widths differ by \ensuremath{\le}0.02). Wilcoxon signed-rank tests (Holm
+within family) show RC3 has significantly lower risk than empirical
+household, Global-LTT, empirical pooled and CAP in all settings (median
+differences \ensuremath{-}0.006 to \ensuremath{-}0.068, p\_holm
+\textless{} 0.05) except UCI321 H=24 versus empirical household (p\_holm
+= 0.45/0.93, median difference 0), and significantly lower acceptance
+(median difference \ensuremath{-}0.003 to \ensuremath{-}0.692).
 Diebold--Mariano tests (Newey--West HAC) show all backbones beat
-seasonal naive on London/UCI235/UCI321 H=1 (median DM −3.6 to −19.0;
-93--100\% of units better), but TCN/LSTM are \emph{not} better than
-seasonal naive on UCI321 H=24 (DM +0.82/+1.68; 30\%/17\% better) and
-DLinear is better than TCN/LSTM on UCI321 H=1 (DM +6.6/+9.9); on London
-and UCI235 H=1 TCN/LSTM are better than DLinear (DM −2.3 to −4.4); at
-H=24 backbone differences are not significant. Backbone ranking is
-dataset-dependent; the guarantee holds for all three backbones.
+seasonal naive on London/UCI235/UCI321 H=1 (median DM \ensuremath{-}3.6
+to \ensuremath{-}19.0; 93--100\% of units better), but TCN/LSTM are
+\emph{not} better than seasonal naive on UCI321 H=24 (DM +0.82/+1.68;
+30\%/17\% better) and DLinear is better than TCN/LSTM on UCI321 H=1 (DM
++6.6/+9.9); on London and UCI235 H=1 TCN/LSTM are better than DLinear
+(DM \ensuremath{-}2.3 to \ensuremath{-}4.4); at H=24 backbone
+differences are not significant. Backbone ranking is dataset-dependent;
+the guarantee holds for all three backbones.
 
 \subsubsection{5.9 Multi-seed replication and H=24 power
 remedies}\label{multi-seed-replication-and-h24-power-remedies}
@@ -664,21 +720,24 @@ single seed (42) for all 420 quantile-head models. To quantify
 seed-sampling uncertainty we retrained the entire multi-household grid
 with seeds 43 and 44 (840 additional runs) and recomputed all RC3 and
 baseline metrics; Table 7 reports the per-seed values. The conclusions
-are unchanged and the spread is small: on London H=1, τ=40\%,
-α=0.10/0.20, RC3 acceptance is 0.447/0.677, 0.451/0.675 and 0.456/0.677
-for seeds 42/43/44 (SD ≤ 0.004), risk is 0.047/0.094, 0.045/0.101 and
-0.044/0.096 (SD ≤ 0.004), and household exceedance is 5.8\%/5.8\%,
-4.2\%/7.5\% and 5.8\%/6.7\% (SD ≤ 0.010). On UCI321 H=24, τ=10\%,
-acceptance is 0.326/0.680, 0.320/0.684 and 0.328/0.648, risk is
-0.057/0.076, 0.060/0.073 and 0.052/0.064, and exceedance is 5.6\%/2.2\%,
-4.4\%/2.2\% and 5.6\%/1.1\%. Table 2 therefore reports three-seed means
-(seed SD ≤ 0.02 throughout); the single-seed numbers quoted in §5.3-5.4
-differ by at most 0.012. Fig. 9 shows acceptance and exceedance for
-seeds 42, 43 and 44. Unguaranteed baselines remain far above δ: averaged
-over the three seeds, empirical-household, empirical-pooled, Global-LTT
-and CAP exceed δ=0.10 at 30.8\%, 38.6\%, 35.0\% and 40.0\% of London
-households (H=1, τ=40\%, α=0.10), against 5.3\% for RC3. The ablation
-(Table 3), decision-cost (Table 4), fallback (Table 5) and
+are unchanged and the spread is small: on London H=1,
+\ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10/0.20, RC3 acceptance is
+0.447/0.677, 0.451/0.675 and 0.456/0.677 for seeds 42/43/44 (SD
+\ensuremath{\le} 0.004), risk is 0.047/0.094, 0.045/0.101 and
+0.044/0.096 (SD \ensuremath{\le} 0.004), and household exceedance is
+5.8\%/5.8\%, 4.2\%/7.5\% and 5.8\%/6.7\% (SD \ensuremath{\le} 0.010). On
+UCI321 H=24, \ensuremath{\tau}=10\%, acceptance is 0.326/0.680,
+0.320/0.684 and 0.328/0.648, risk is 0.057/0.076, 0.060/0.073 and
+0.052/0.064, and exceedance is 5.6\%/2.2\%, 4.4\%/2.2\% and 5.6\%/1.1\%.
+Table 2 therefore reports three-seed means (seed SD \ensuremath{\le}
+0.02 throughout); the single-seed numbers quoted in §5.3-5.4 differ by
+at most 0.012. Fig. 9 shows acceptance and exceedance for seeds 42, 43
+and 44. Unguaranteed baselines remain far above \ensuremath{\delta}:
+averaged over the three seeds, empirical-household, empirical-pooled,
+Global-LTT and CAP exceed \ensuremath{\delta}=0.10 at 30.8\%, 38.6\%,
+35.0\% and 40.0\% of London households (H=1, \ensuremath{\tau}=40\%,
+\ensuremath{\alpha}=0.10), against 5.3\% for RC3. The ablation (Table
+3), decision-cost (Table 4), fallback (Table 5) and
 drift/failure-boundary (Table 6) analyses remain single-seed (42) for
 the multi-household data (the UCI235 cost analysis uses the five M1
 seeds) and are reported as such.
@@ -690,120 +749,137 @@ doubles the number of calibration blocks (about 365 instead of 183 per
 household), at the price of overlapping windows and dependent blocks.
 (ii) Longer calibration: train 55\% / calibration 40\% / test 5\%,
 keeping the models unchanged. Table 8 reports both. Stride-12 raises RC3
-acceptance modestly and safely: on UCI321 H=24, τ=10\%, α=0.10
-acceptance goes from 0.324 to 0.422 (abstention 0.570 to 0.415) with
-risk 0.057 to 0.064 and exceedance 5.2\% to 7.0\%; on London H=24,
-τ=40\%, α=0.20 acceptance goes from 0.247 to 0.290 with exceedance 5.6\%
-to 6.7\%. It does not remove the power limit (London abstention remains
-53-83\%). Longer calibration is not a safe remedy: because the test
-window shrinks to 5\% of the series and falls in the drift-heavy tail,
-UCI321 H=24 exceedance rises to 26.7\% (α=0.10) and 18.1\% (α=0.20),
-while London H=24 changes only marginally (acceptance 0.247 to 0.254 at
-α=0.20). We therefore report H=24 as a sample-size-limited regime and
-recommend longer series or rolling recalibration rather than window
-reallocation. Fig. 10 compares standard and stride-12 issuance at H=24.
+acceptance modestly and safely: on UCI321 H=24, \ensuremath{\tau}=10\%,
+\ensuremath{\alpha}=0.10 acceptance goes from 0.324 to 0.422 (abstention
+0.570 to 0.415) with risk 0.057 to 0.064 and exceedance 5.2\% to 7.0\%;
+on London H=24, \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20
+acceptance goes from 0.247 to 0.290 with exceedance 5.6\% to 6.7\%. It
+does not remove the power limit (London abstention remains 53-83\%).
+Longer calibration is not a safe remedy: because the test window shrinks
+to 5\% of the series and falls in the drift-heavy tail, UCI321 H=24
+exceedance rises to 26.7\% (\ensuremath{\alpha}=0.10) and 18.1\%
+(\ensuremath{\alpha}=0.20), while London H=24 changes only marginally
+(acceptance 0.247 to 0.254 at \ensuremath{\alpha}=0.20). We therefore
+report H=24 as a sample-size-limited regime and recommend longer series
+or rolling recalibration rather than window reallocation. Fig. 10
+compares standard and stride-12 issuance at H=24.
 
 \subsubsection{5.10 Why not a CQR-style width-quantile
 gate?}\label{why-not-a-cqr-style-width-quantile-gate}
 
 A natural alternative to RC3 is to use the quantile interval itself as a
 gate: accept the blocks with the narrowest intervals, setting the
-threshold to the (1−α)-quantile of calibration block widths (CQR-style
-width gate; no risk calibration, no LTT; cqr\_gate per household and
-cqr\_gate\_grouped per household × regime with household fallback). The
-gate accepts the intended fraction (0.76-0.90 on average) but does not
-control the accepted-set error rate (Table 2): on London H=1, τ=40\%,
-α=0.10/0.20, risk is 0.166/0.134 with 61.7\%/24.2\% of households above
-α (grouped: 0.169/0.141, 62.5\%/25.8\%); on London H=24, τ=40\%, α=0.20,
-risk is 0.263 with 59.2\% of households above α (0.281 and 88.3\% at
-α=0.10, where RC3 itself accepts only 0.084 of blocks); on UCI321 H=24,
-τ=10\%, risk is 0.134/0.128 with 40.0\%/21.1\% exceedance. Only on the
-easy UCI321 H=1 setting (always-accept risk 0.034) does the width gate
-stay below α (risk 0.024/0.023, exceedance 3.3\%/1.1\%). The reason is
-structural: interval width controls marginal coverage, not the error
-rate conditional on acceptance, and narrow intervals are not narrow
-enough on the hard blocks that dominate the tail. Calibrating the
+threshold to the (1\ensuremath{-}\ensuremath{\alpha})-quantile of
+calibration block widths (CQR-style width gate; no risk calibration, no
+LTT; cqr\_gate per household and cqr\_gate\_grouped per household
+\ensuremath{\times} regime with household fallback). The gate accepts
+the intended fraction (0.76-0.90 on average) but does not control the
+accepted-set error rate (Table 2): on London H=1,
+\ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10/0.20, risk is
+0.166/0.134 with 61.7\%/24.2\% of households above \ensuremath{\alpha}
+(grouped: 0.169/0.141, 62.5\%/25.8\%); on London H=24,
+\ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20, risk is 0.263 with
+59.2\% of households above \ensuremath{\alpha} (0.281 and 88.3\% at
+\ensuremath{\alpha}=0.10, where RC3 itself accepts only 0.084 of
+blocks); on UCI321 H=24, \ensuremath{\tau}=10\%, risk is 0.134/0.128
+with 40.0\%/21.1\% exceedance. Only on the easy UCI321 H=1 setting
+(always-accept risk 0.034) does the width gate stay below
+\ensuremath{\alpha} (risk 0.024/0.023, exceedance 3.3\%/1.1\%). The
+reason is structural: interval width controls marginal coverage, not the
+error rate conditional on acceptance, and narrow intervals are not
+narrow enough on the hard blocks that dominate the tail. Calibrating the
 threshold on the accepted-set risk (RC3, with Mondrian groups, block
 aggregation and LTT) is therefore necessary, not cosmetic.
 
 \subsection{6 Discussion}\label{discussion}
 
 \textbf{What RC3 buys.} The value of RC3 is not lower average error; it
-is a \emph{certificate}: with probability ≥ 1−δ, the error rate among
-accepted blocks is at most α, for each household and regime group, at a
-coverage cost that is quantifiable and often moderate (e.g.~45--68\%
-acceptance at α=0.10/0.20 on London H=1). Unguaranteed thresholds look
-better on average coverage but violate the target on 18--56\% of
-households.
+is a \emph{certificate}: with probability \ensuremath{\ge}
+1\ensuremath{-}\ensuremath{\delta}, the error rate among accepted blocks
+is at most \ensuremath{\alpha}, for each household and regime group, at
+a coverage cost that is quantifiable and often moderate (e.g.~45--68\%
+acceptance at \ensuremath{\alpha}=0.10/0.20 on London H=1). Unguaranteed
+thresholds look better on average coverage but violate the target on
+18--56\% of households.
 
-\textbf{Practical guidance.} (i) Choose α from the cost ratio: α ≈
-1/(1+ρ); (ii) use block decisions and 12 h blocks at H=1; (iii) use
-q\_width when a quantile head is available, err\_pred otherwise; (iv)
-calibrate per household and keep in-household fallback; if worst-group
-guarantees are required, make small groups abstain rather than inherit
-the parent threshold; (v) at H=24, either extend calibration or accept
-low coverage---or use persistence as the fallback, which can be better
-than the model; (vi) do not abstain when ρ ≤ 2 (always-accept is then
-near-optimal and RC3 is over-conservative), and treat 2 \textless{} ρ
+\textbf{Practical guidance.} (i) Choose \ensuremath{\alpha} from the
+cost ratio: \ensuremath{\alpha} \ensuremath{\approx}
+1/(1+\ensuremath{\rho}); (ii) use block decisions and 12 h blocks at
+H=1; (iii) use q\_width when a quantile head is available, err\_pred
+otherwise; (iv) calibrate per household and keep in-household fallback;
+if worst-group guarantees are required, make small groups abstain rather
+than inherit the parent threshold; (v) at H=24, either extend
+calibration or accept low coverage---or use persistence as the fallback,
+which can be better than the model; (vi) do not abstain when
+\ensuremath{\rho} \ensuremath{\le} 2 (always-accept is then near-optimal
+and RC3 is over-conservative), and treat 2 \textless{} \ensuremath{\rho}
 \textless{} 10 as a transition region (Table 9).
 
-\textbf{Engineering meaning of τ, and who uses RC3 at H=1.} The
-tolerance τ is a user decision parameter, not a property of the method:
-the guarantee holds for every τ, and a tighter τ produces more bad
+\textbf{Engineering meaning of \ensuremath{\tau}, and who uses RC3 at
+H=1.} The tolerance \ensuremath{\tau} is a user decision parameter, not
+a property of the method: the guarantee holds for every
+\ensuremath{\tau}, and a tighter \ensuremath{\tau} produces more bad
 blocks, so RC3 abstains more often. Abstaining when the target cannot be
 certified is the intended behaviour of a finite-sample guarantee, not a
 failure of the method. UCI235 is a single highly volatile household
-(large power pulses from water heating and cooling), and τ=40\% is the
-level at which a certificate is feasible there; on the easier and
-mid-difficulty multi-household data, RC3 keeps the target at the tight
-tolerance τ=10\% with acceptance 0.835-0.881 (H=1, exceedance 0\%) and
-0.324-0.671 (H=24, exceedance 1.9-5.2\%) (Tables 2 and 8). In
-engineering terms, τ is the admissible error as a fraction of the recent
-24 h mean load: τ=10\% corresponds to fine dispatch and real-time
-balancing, τ=20-40\% to coarse early warning and demand-response
-triggering; the tighter the tolerance, the higher the cost of a false
-acceptance and hence the larger ρ, which closes the loop between τ, α ≈
-1/(1+ρ) and the cost curve of §5.5.
+(large power pulses from water heating and cooling), and
+\ensuremath{\tau}=40\% is the level at which a certificate is feasible
+there; on the easier and mid-difficulty multi-household data, RC3 keeps
+the target at the tight tolerance \ensuremath{\tau}=10\% with acceptance
+0.835-0.881 (H=1, exceedance 0\%) and 0.324-0.671 (H=24, exceedance
+1.9-5.2\%) (Tables 2 and 8). In engineering terms, \ensuremath{\tau} is
+the admissible error as a fraction of the recent 24 h mean load:
+\ensuremath{\tau}=10\% corresponds to fine dispatch and real-time
+balancing, \ensuremath{\tau}=20-40\% to coarse early warning and
+demand-response triggering; the tighter the tolerance, the higher the
+cost of a false acceptance and hence the larger \ensuremath{\rho}, which
+closes the loop between \ensuremath{\tau}, \ensuremath{\alpha}
+\ensuremath{\approx} 1/(1+\ensuremath{\rho}) and the cost curve of §5.5.
 
 \textbf{When to use RC3: a deployment guide.} RC3 is a risk-control
 layer, not an accuracy method: at H=1 its fallbacks (seasonal naive,
 persistence, q90) are worse than the model, so the system-level error
 rises by 0.003-0.041 (Table 5). This quantifies the price of abstention,
-and that price is exactly what the cost ratio ρ decides. Table 9 turns
-the cost analysis into an operating rule: for ρ ≤ 2 abstention does not
-pay and always-accept is near-optimal; for 2 \textless{} ρ \textless{}
-10 the benefit grows with ρ and the application should compute its own
-\(c_{\mathrm{FA}}\)/\(c_{\mathrm{AB}}\); for ρ ≥ 10 RC3 approaches the
-oracle-optimal cost and the certificate is worth its coverage cost. H=1
-RC3 therefore targets settings where an accepted forecast triggers an
-irreversible or expensive action (automatic dispatch, hour-ahead
-bidding, demand-response contracting) rather than average-accuracy
-improvement; H=24 RC3 targets day-ahead nomination with rolling
-recalibration, where persistence is a competitive fallback and can lower
-the system error by up to 0.054.
+and that price is exactly what the cost ratio \ensuremath{\rho} decides.
+Table 9 turns the cost analysis into an operating rule: for
+\ensuremath{\rho} \ensuremath{\le} 2 abstention does not pay and
+always-accept is near-optimal; for 2 \textless{} \ensuremath{\rho}
+\textless{} 10 the benefit grows with \ensuremath{\rho} and the
+application should compute its own
+\(c_{\mathrm{FA}}\)/\(c_{\mathrm{AB}}\); for \ensuremath{\rho}
+\ensuremath{\ge} 10 RC3 approaches the oracle-optimal cost and the
+certificate is worth its coverage cost. H=1 RC3 therefore targets
+settings where an accepted forecast triggers an irreversible or
+expensive action (automatic dispatch, hour-ahead bidding,
+demand-response contracting) rather than average-accuracy improvement;
+H=24 RC3 targets day-ahead nomination with rolling recalibration, where
+persistence is a competitive fallback and can lower the system error by
+up to 0.054.
 
-\textbf{Limitations.} (1) The guarantee is marginal per (group, α, τ,
-backbone), not family-wise across groups/households/α, and not
-conditional on time; quarterly drift and cross-household mismatch
-violate it, as measured in §5.7. (2) The threshold grid is built from
-training-block scores, which are slightly in-sample and cap calibration
-acceptance near q95. (3) Groups smaller than \(n_{\min,\mathrm{total}}\)
-inherit the household threshold and are not individually guaranteed
-unless the nofb variant is used. (4) At H=24, 183 calibration blocks per
-household are insufficient for Holm-LTT at α ≤ 0.15. (5) UCI321 H=24
-TCN/LSTM are not better than seasonal naive, and DLinear dominates on
-UCI321 H=1; backbone ranking is dataset-dependent. (6) The
+\textbf{Limitations.} (1) The guarantee is marginal per (group,
+\ensuremath{\alpha}, \ensuremath{\tau}, backbone), not family-wise
+across groups/households/\ensuremath{\alpha}, and not conditional on
+time; quarterly drift and cross-household mismatch violate it, as
+measured in §5.7. (2) The threshold grid is built from training-block
+scores, which are slightly in-sample and cap calibration acceptance near
+q95. (3) Groups smaller than \(n_{\min,\mathrm{total}}\) inherit the
+household threshold and are not individually guaranteed unless the nofb
+variant is used. (4) At H=24, 183 calibration blocks per household are
+insufficient for Holm-LTT at \ensuremath{\alpha} \ensuremath{\le} 0.15.
+(5) UCI321 H=24 TCN/LSTM are not better than seasonal naive, and DLinear
+dominates on UCI321 H=1; backbone ranking is dataset-dependent. (6) The
 multi-household score q\_width comes from the model's own quantile head,
 so the guarantee is conditional on that score, not model-agnostic. (7)
 UCI321 households are selected as mid-magnitude non-residential loads
 (120--188 kW), not a random sample. (8) Multi-household results are
-averaged over three seeds (42-44) with seed SD ≤ 0.02, whereas the
-ablation, decision-cost, fallback and drift analyses remain single-seed
-(42) for the multi-household data. H=24 remains sample-size limited:
-stride-12 issuance raises acceptance only modestly (e.g., UCI321 H=24,
-α=0.10: 0.324 to 0.422) and longer calibration is unsafe because the
-shrunken test window falls in the drift-heavy tail (UCI321 H=24
-exceedance 26.7\%); longer series or rolling recalibration are needed.
+averaged over three seeds (42-44) with seed SD \ensuremath{\le} 0.02,
+whereas the ablation, decision-cost, fallback and drift analyses remain
+single-seed (42) for the multi-household data. H=24 remains sample-size
+limited: stride-12 issuance raises acceptance only modestly (e.g.,
+UCI321 H=24, \ensuremath{\alpha}=0.10: 0.324 to 0.422) and longer
+calibration is unsafe because the shrunken test window falls in the
+drift-heavy tail (UCI321 H=24 exceedance 26.7\%); longer series or
+rolling recalibration are needed.
 
 \subsection{7 Conclusion}\label{conclusion}
 
@@ -812,15 +888,16 @@ proposed RC3 (regime- and household-conditional LTT thresholds on block
 scores, with in-household fallback and an optional online layer), and
 evaluated it on three public load datasets with three backbones and two
 horizons. RC3 controls the accepted-set error rate at the nominal level
-(exceedance 0--5.8\% at δ=0.10 across main settings) where empirical,
-pooled and online thresholds violate it on 18--56\% of households; it
-yields a worst-group protection at a quantifiable coverage cost; its
-operating risk level maps to the cost ratio via α* ≈ 1/(1+ρ); and its
-failure boundary under drift and cross-household mismatch is measurable
-(quarterly risk up to 0.227; mismatched exceedance up to 23.3\%). Future
-work: hierarchical calibration across households, calibration-size-aware
-group definitions, and learned fallbacks that are competitive on hard
-blocks.
+(exceedance 0--5.8\% at \ensuremath{\delta}=0.10 across main settings)
+where empirical, pooled and online thresholds violate it on 18--56\% of
+households; it yields a worst-group protection at a quantifiable
+coverage cost; its operating risk level maps to the cost ratio via
+\ensuremath{\alpha}* \ensuremath{\approx} 1/(1+\ensuremath{\rho}); and
+its failure boundary under drift and cross-household mismatch is
+measurable (quarterly risk up to 0.227; mismatched exceedance up to
+23.3\%). Future work: hierarchical calibration across households,
+calibration-size-aware group definitions, and learned fallbacks that are
+competitive on hard blocks.
 
 \subsection{Declarations}\label{declarations}
 
@@ -916,18 +993,21 @@ UCI321 (D3) & 370 clients, 15 min to 1 h & same 17,544 h window & 30 &
 L=168; \(H \in \{1, 24\}\); blocks: 12 h (H=1, about 365 calibration and
 292 test blocks per household) and 24 h (H=24, about 183 and 146);
 \(n_{\min}\)=30; \(n_{\min,\mathrm{total}}\)=100 (UCI235) or 80 per
-household; m=30 grid (q05-q95); δ=0.10 primary (0.05 sensitivity); α in
-\{0.05, 0.10, 0.15, 0.20\}; τ in \{0.10, 0.20, 0.30, 0.40\}.
+household; m=30 grid (q05-q95); \ensuremath{\delta}=0.10 primary (0.05
+sensitivity); \ensuremath{\alpha} in \{0.05, 0.10, 0.15, 0.20\};
+\ensuremath{\tau} in \{0.10, 0.20, 0.30, 0.40\}.
 
 \textbf{Table 2.} Main results: acceptance (acc), test block risk (risk)
-and household-level exceedance rate (exc) at δ=0.10. Entries are means
-over three seeds (42-44), three backbones and all households; seed SD ≤
-0.02 for acceptance, risk and exceedance (``always'' has no α). The two
-CQR-style width-gate rows are single-seed (42): the threshold is the
-(1-α)-quantile of calibration block widths (accept the narrowest 1-α
-fraction), with no risk calibration and no LTT. London H=24 is shown
-only at α=0.20: at α≤0.15 RC3 accepts almost nothing (0.084 at α=0.10)
-and the comparison is uninformative.
+and household-level exceedance rate (exc) at \ensuremath{\delta}=0.10.
+Entries are means over three seeds (42-44), three backbones and all
+households; seed SD \ensuremath{\le} 0.02 for acceptance, risk and
+exceedance (``always'' has no \ensuremath{\alpha}). The two CQR-style
+width-gate rows are single-seed (42): the threshold is the
+(1-\ensuremath{\alpha})-quantile of calibration block widths (accept the
+narrowest 1-\ensuremath{\alpha} fraction), with no risk calibration and
+no LTT. London H=24 is shown only at \ensuremath{\alpha}=0.20: at
+\ensuremath{\alpha}\ensuremath{\le}0.15 RC3 accepts almost nothing
+(0.084 at \ensuremath{\alpha}=0.10) and the comparison is uninformative.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -942,17 +1022,17 @@ and the comparison is uninformative.
 \begin{minipage}[b]{\linewidth}\raggedright
 Method
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-London H=1 τ=40\%, α=0.10
+London H=1 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-London H=1 τ=40\%, α=0.20
+London H=1 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-London H=24 τ=40\%, α=0.20
+London H=24 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-UCI321 H=24 τ=10\%, α=0.10
+UCI321 H=24 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.10
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-UCI321 H=24 τ=10\%, α=0.20
+UCI321 H=24 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.20
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-UCI321 H=1 τ=10\%, α=0.10
+UCI321 H=1 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.10
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -984,8 +1064,9 @@ CQR-style width gate, grouped (cqr\_gate\_grouped) & 0.879 / 0.169 /
 \end{longtable}
 }
 
-\textbf{Table 3.} Ablations on London H=1, τ=40\%, δ=0.10: acceptance /
-risk / household exceedance / worst-group exceedance.
+\textbf{Table 3.} Ablations on London H=1, \ensuremath{\tau}=40\%,
+\ensuremath{\delta}=0.10: acceptance / risk / household exceedance /
+worst-group exceedance.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -996,16 +1077,17 @@ risk / household exceedance / worst-group exceedance.
 \begin{minipage}[b]{\linewidth}\raggedright
 Variant
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-α=0.10
+\ensuremath{\alpha}=0.10
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-α=0.20
+\ensuremath{\alpha}=0.20
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-main (q\_width, 12 h, m=30, household × regime, parent fallback) & 0.447
-/ 0.047 / 0.058 / 0.358 & 0.677 / 0.094 / 0.058 / 0.408 \\
+main (q\_width, 12 h, m=30, household \ensuremath{\times} regime, parent
+fallback) & 0.447 / 0.047 / 0.058 / 0.358 & 0.677 / 0.094 / 0.058 /
+0.408 \\
 nofb (small groups abstain) & 0.299 / 0.028 / 0.033 / 0.058 & 0.466 /
 0.071 / 0.042 / 0.100 \\
 hh\_only (household grouping only) & 0.524 / 0.054 / 0.033 / 0.417 &
@@ -1021,7 +1103,8 @@ score\_vol (volatility score) & 0.316 / 0.044 / 0.025 / 0.258 & 0.536 /
 
 \textbf{Table 4.} Expected decision cost
 \(C(\rho)=\rho\cdot\mathrm{acc}\cdot\mathrm{risk}+(1-\mathrm{acc})\) for
-ρ = \(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (H=1, τ=40\%).
+\ensuremath{\rho} = \(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (H=1,
+\ensuremath{\tau}=40\%).
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1039,17 +1122,17 @@ Dataset
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Method
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=1
+\ensuremath{\rho}=1
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=2
+\ensuremath{\rho}=2
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=5
+\ensuremath{\rho}=5
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=10
+\ensuremath{\rho}=10
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=20
+\ensuremath{\rho}=20
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-ρ=50
+\ensuremath{\rho}=50
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1059,20 +1142,26 @@ UCI235 & always-accept & 0.329 & 0.659 & 1.647 & 3.293 & 6.586 &
 16.47 \\
 UCI235 & oracle optimum & 0.332 & 0.606 & 0.803 & 0.867 & 0.911 &
 0.925 \\
-UCI235 & RC3 α=0.10 & 0.913 & 0.919 & 0.938 & 0.969 & 1.032 & 1.219 \\
-UCI235 & RC3 α=0.15 & 0.730 & 0.765 & 0.869 & 1.042 & 1.389 & 2.429 \\
-UCI235 & RC3 α=0.20 & 0.703 & 0.755 & 0.911 & 1.171 & 1.691 & 3.252 \\
-UCI235 & empirical global α=0.10 & 0.765 & 0.784 & 0.839 & 0.932 & 1.117
-& 1.671 \\
+UCI235 & RC3 \ensuremath{\alpha}=0.10 & 0.913 & 0.919 & 0.938 & 0.969 &
+1.032 & 1.219 \\
+UCI235 & RC3 \ensuremath{\alpha}=0.15 & 0.730 & 0.765 & 0.869 & 1.042 &
+1.389 & 2.429 \\
+UCI235 & RC3 \ensuremath{\alpha}=0.20 & 0.703 & 0.755 & 0.911 & 1.171 &
+1.691 & 3.252 \\
+UCI235 & empirical global \ensuremath{\alpha}=0.10 & 0.765 & 0.784 &
+0.839 & 0.932 & 1.117 & 1.671 \\
 London & always-accept & 0.210 & 0.419 & 1.048 & 2.095 & 4.190 &
 10.47 \\
 London & oracle optimum & 0.220 & 0.352 & 0.499 & 0.595 & 0.671 &
 0.744 \\
-London & RC3 α=0.10 & 0.561 & 0.577 & 0.625 & 0.705 & 0.866 & 1.346 \\
-London & RC3 α=0.15 & 0.458 & 0.498 & 0.615 & 0.811 & 1.203 & 2.379 \\
-London & RC3 α=0.20 & 0.385 & 0.446 & 0.628 & 0.931 & 1.538 & 3.359 \\
-London & empirical household α=0.10 & 0.364 & 0.425 & 0.608 & 0.914 &
-1.526 & 3.363 \\
+London & RC3 \ensuremath{\alpha}=0.10 & 0.561 & 0.577 & 0.625 & 0.705 &
+0.866 & 1.346 \\
+London & RC3 \ensuremath{\alpha}=0.15 & 0.458 & 0.498 & 0.615 & 0.811 &
+1.203 & 2.379 \\
+London & RC3 \ensuremath{\alpha}=0.20 & 0.385 & 0.446 & 0.628 & 0.931 &
+1.538 & 3.359 \\
+London & empirical household \ensuremath{\alpha}=0.10 & 0.364 & 0.425 &
+0.608 & 0.914 & 1.526 & 3.363 \\
 \end{longtable}
 }
 
@@ -1097,7 +1186,7 @@ Dataset
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 H
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-τ
+\ensuremath{\tau}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Model (all)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1130,10 +1219,10 @@ UCI321 & 24 & 10\% & 0.074 & 0.075 & 0.082 & 0.134 & 0.326 / 0.058 /
 \end{longtable}
 }
 
-\textbf{Table 6.} Drift and failure boundary (α=0.10, δ=0.10, main τ;
-seed 42): risk by test quarter (Q1-Q4) and exceedance rate under full
-calibration, single-quarter calibration and cross-household mismatched
-calibration.
+\textbf{Table 6.} Drift and failure boundary (\ensuremath{\alpha}=0.10,
+\ensuremath{\delta}=0.10, main \ensuremath{\tau}; seed 42): risk by test
+quarter (Q1-Q4) and exceedance rate under full calibration,
+single-quarter calibration and cross-household mismatched calibration.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1183,7 +1272,7 @@ UCI321 & 1 & 0.011 / 0.004 / 0.015 / 0.042 & 0.018 / 0.014 / 0.031 /
 
 \textbf{Table 7.} Seed replication of RC3 on the multi-household grid
 (seeds 42 / 43 / 44; all 420 quantile-head models retrained per seed;
-entries acc / risk / exceedance at δ=0.10).
+entries acc / risk / exceedance at \ensuremath{\delta}=0.10).
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1205,34 +1294,58 @@ Exceedance (42 / 43 / 44)
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-London H=1 τ=40\%, α=0.10 & 0.447 / 0.451 / 0.456 & 0.047 / 0.045 /
-0.044 & 0.058 / 0.042 / 0.058 \\
-London H=1 τ=40\%, α=0.20 & 0.677 / 0.675 / 0.677 & 0.094 / 0.101 /
-0.096 & 0.058 / 0.075 / 0.067 \\
-London H=24 τ=40\%, α=0.10 & 0.084 / 0.095 / 0.085 & 0.053 / 0.051 /
-0.045 & 0.025 / 0.008 / 0.000 \\
-London H=24 τ=40\%, α=0.20 & 0.242 / 0.242 / 0.258 & 0.117 / 0.119 /
-0.137 & 0.042 / 0.058 / 0.067 \\
-UCI321 H=1 τ=10\%, α=0.10 & 0.835 / 0.829 / 0.841 & 0.017 / 0.015 /
-0.015 & 0.000 / 0.000 / 0.000 \\
-UCI321 H=1 τ=10\%, α=0.20 & 0.881 / 0.882 / 0.876 & 0.019 / 0.019 /
-0.018 & 0.000 / 0.000 / 0.000 \\
-UCI321 H=24 τ=10\%, α=0.10 & 0.326 / 0.320 / 0.328 & 0.057 / 0.060 /
-0.052 & 0.056 / 0.044 / 0.056 \\
-UCI321 H=24 τ=10\%, α=0.20 & 0.680 / 0.684 / 0.648 & 0.076 / 0.073 /
-0.064 & 0.022 / 0.022 / 0.011 \\
+London H=1 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10 & 0.447 /
+0.451 / 0.456 & 0.047 / 0.045 / 0.044 & 0.058 / 0.042 / 0.058 \\
+London H=1 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20 & 0.677 /
+0.675 / 0.677 & 0.094 / 0.101 / 0.096 & 0.058 / 0.075 / 0.067 \\
+London H=24 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10 & 0.084 /
+0.095 / 0.085 & 0.053 / 0.051 / 0.045 & 0.025 / 0.008 / 0.000 \\
+London H=24 \ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.20 & 0.242 /
+0.242 / 0.258 & 0.117 / 0.119 / 0.137 & 0.042 / 0.058 / 0.067 \\
+UCI321 H=1 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.10 & 0.835 /
+0.829 / 0.841 & 0.017 / 0.015 / 0.015 & 0.000 / 0.000 / 0.000 \\
+UCI321 H=1 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.20 & 0.881 /
+0.882 / 0.876 & 0.019 / 0.019 / 0.018 & 0.000 / 0.000 / 0.000 \\
+UCI321 H=24 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.10 & 0.326 /
+0.320 / 0.328 & 0.057 / 0.060 / 0.052 & 0.056 / 0.044 / 0.056 \\
+UCI321 H=24 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.20 & 0.680 /
+0.684 / 0.648 & 0.076 / 0.073 / 0.064 & 0.022 / 0.022 / 0.011 \\
 \end{longtable}
 }
 
-\textbf{Table 8.} H=24 power remedies for RC3 (3-seed means, δ=0.10):
-standard (cal 25\% / test 20\%, 24 h issuance), stride-12 (24 h forecast
-issued every 12 h, one decision block per issued forecast) and cal40
-(cal 40\% / test 5\%).
+\textbf{Table 8.} H=24 power remedies for RC3 (3-seed means,
+\ensuremath{\delta}=0.10): standard (cal 25\% / test 20\%, 24 h
+issuance), stride-12 (24 h forecast issued every 12 h, one decision
+block per issued forecast) and cal40 (cal 40\% / test 5\%).
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}llllllll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
 \toprule\noalign{}
-Dataset & τ & α & Setting & acc & risk & exceed & abstain \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\ensuremath{\tau}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\ensuremath{\alpha}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+acc
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+risk
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exceed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+abstain
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1253,8 +1366,9 @@ UCI321 & 10\% & 0.20 & cal40 & 0.621 & 0.142 & 0.181 & 0.219 \\
 }
 
 \textbf{Table 9.} Deployment guidance: when abstention is worth its
-cost, by cost ratio ρ = \(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (H=1;
-UCI235 and London, τ=40\%; H=24 system-level effects from Table 5).
+cost, by cost ratio \ensuremath{\rho} = \(c_{\mathrm{FA}}\) /
+\(c_{\mathrm{AB}}\) (H=1; UCI235 and London, \ensuremath{\tau}=40\%;
+H=24 system-level effects from Table 5).
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -1263,9 +1377,9 @@ UCI235 and London, τ=40\%; H=24 system-level effects from Table 5).
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Cost ratio ρ
+Cost ratio \ensuremath{\rho}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Always-accept vs RC3 (α=0.10)
+Always-accept vs RC3 (\ensuremath{\alpha}=0.10)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Recommended action
 \end{minipage} \\
@@ -1273,18 +1387,21 @@ Recommended action
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-ρ ≤ 2 & always-accept near-optimal (UCI235 0.329-0.659 vs RC3
-0.913-0.919; London 0.210-0.419 vs 0.561-0.577) & do not abstain:
-always-accept; RC3 is over-conservative \\
-2 \textless{} ρ \textless{} 10 & RC3 cost falls monotonically as ρ grows
-(UCI235 0.919 → 0.938 at ρ=2 → 5; London 0.577 → 0.625) & transition
-region: estimate \(c_{\mathrm{FA}}\)/\(c_{\mathrm{AB}}\) for the
-application and set α ≈ 1/(1+ρ) \\
-ρ ≥ 10 & RC3 approaches the oracle optimum (UCI235 0.969 vs 0.867;
-London 0.705 vs 0.595); H=1: the certificate matters when acceptance
-triggers an irreversible action; H=24: persistence fallback lowers
-system error by 0.005-0.054 & use RC3; at H=24 pair it with persistence
-fallback \\
+\ensuremath{\rho} \ensuremath{\le} 2 & always-accept near-optimal
+(UCI235 0.329-0.659 vs RC3 0.913-0.919; London 0.210-0.419 vs
+0.561-0.577) & do not abstain: always-accept; RC3 is
+over-conservative \\
+2 \textless{} \ensuremath{\rho} \textless{} 10 & RC3 cost falls
+monotonically as \ensuremath{\rho} grows (UCI235 0.919 \ensuremath{\to}
+0.938 at \ensuremath{\rho}=2 \ensuremath{\to} 5; London 0.577
+\ensuremath{\to} 0.625) & transition region: estimate
+\(c_{\mathrm{FA}}\)/\(c_{\mathrm{AB}}\) for the application and set
+\ensuremath{\alpha} \ensuremath{\approx} 1/(1+\ensuremath{\rho}) \\
+\ensuremath{\rho} \ensuremath{\ge} 10 & RC3 approaches the oracle
+optimum (UCI235 0.969 vs 0.867; London 0.705 vs 0.595); H=1: the
+certificate matters when acceptance triggers an irreversible action;
+H=24: persistence fallback lowers system error by 0.005-0.054 & use RC3;
+at H=24 pair it with persistence fallback \\
 \end{longtable}
 }
 
@@ -1293,23 +1410,25 @@ fallback \\
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={RC3 framework:
-quantile forecaster (q10/q50/q90, q50 = point forecast) → difficulty
-score s (q\_width, err\_pred, or volatility) → block aggregation (s\_B =
-max s, e\_B = mean e) → Mondrian groups (household × regime, with a
-household parent group) → LTT threshold selection on the Lambda grid
-(binomial lower-tail p-values + Holm correction, n\_\{\textbackslash
-min\} and n\_\{\textbackslash min,\textbackslash mathrm\{total\}\}) →
-per-block accept/abstain decision → fallback (seasonal naive,
-persistence, q90) and system-level error. The optional online layer
-updates lambda on the test stream and is empirical, not
+quantile forecaster (q10/q50/q90, q50 = point forecast) difficulty score
+s (q\_width, err\_pred, or volatility) block aggregation (s\_B = max s,
+e\_B = mean e) Mondrian groups (household regime, with a household
+parent group) LTT threshold selection on the Lambda grid (binomial
+lower-tail p-values + Holm correction, n\_\{\textbackslash min\} and
+n\_\{\textbackslash min,\textbackslash mathrm\{total\}\}) per-block
+accept/abstain decision fallback (seasonal naive, persistence, q90) and
+system-level error. The optional online layer updates lambda on the test
+stream and is empirical, not
 guaranteed.}]{figures/fig_m5_framework.png}}
 \caption{RC3 framework: quantile forecaster (q10/q50/q90, q50 = point
-forecast) → difficulty score s (q\_width, err\_pred, or volatility) →
-block aggregation (\(s_B\) = max s, \(e_B\) = mean e) → Mondrian groups
-(household × regime, with a household parent group) → LTT threshold
-selection on the Lambda grid (binomial lower-tail p-values + Holm
-correction, \(n_{\min}\) and \(n_{\min,\mathrm{total}}\)) → per-block
-accept/abstain decision → fallback (seasonal naive, persistence, q90)
+forecast) \ensuremath{\to} difficulty score s (q\_width, err\_pred, or
+volatility) \ensuremath{\to} block aggregation (\(s_B\) = max s, \(e_B\)
+= mean e) \ensuremath{\to} Mondrian groups (household
+\ensuremath{\times} regime, with a household parent group)
+\ensuremath{\to} LTT threshold selection on the Lambda grid (binomial
+lower-tail p-values + Holm correction, \(n_{\min}\) and
+\(n_{\min,\mathrm{total}}\)) \ensuremath{\to} per-block accept/abstain
+decision \ensuremath{\to} fallback (seasonal naive, persistence, q90)
 and system-level error. The optional online layer updates lambda on the
 test stream and is empirical, not guaranteed.}
 \end{figure}
@@ -1317,69 +1436,72 @@ test stream and is empirical, not guaranteed.}
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Risk-coverage: test
-block risk versus acceptance rate for RC3 and baselines over the α grid
-(left: London H=1, τ=40\%; right: UCI321 H=24, τ=10\%; mean over
+block risk versus acceptance rate for RC3 and baselines over the grid
+(left: London H=1, =40\%; right: UCI321 H=24, =10\%; mean over
 households and backbones).}]{figures/fig_m3_risk_coverage.png}}
 \caption{Risk-coverage: test block risk versus acceptance rate for RC3
-and baselines over the α grid (left: London H=1, τ=40\%; right: UCI321
-H=24, τ=10\%; mean over households and backbones).}
+and baselines over the \ensuremath{\alpha} grid (left: London H=1,
+\ensuremath{\tau}=40\%; right: UCI321 H=24, \ensuremath{\tau}=10\%; mean
+over households and backbones).}
 \end{figure}
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Per-household test
 risk distributions (RC3 vs empirical household, Global-LTT, CAP online
-and always-accept) for London H=1, τ=40\%, α=0.10 (left) and UCI321 H=1,
-τ=10\%, α=0.10 (right).}]{figures/fig_m3_household_risk.png}}
+and always-accept) for London H=1, =40\%, =0.10 (left) and UCI321 H=1,
+=10\%, =0.10 (right).}]{figures/fig_m3_household_risk.png}}
 \caption{Per-household test risk distributions (RC3 vs empirical
 household, Global-LTT, CAP online and always-accept) for London H=1,
-τ=40\%, α=0.10 (left) and UCI321 H=1, τ=10\%, α=0.10 (right).}
+\ensuremath{\tau}=40\%, \ensuremath{\alpha}=0.10 (left) and UCI321 H=1,
+\ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.10 (right).}
 \end{figure}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Nominal α versus
+\pandocbounded{\includegraphics[keepaspectratio,alt={Nominal versus
 empirical test risk (mean over households) for RC3 and baselines; the
 dashed line is y = x. RC3 remains below the diagonal in all panels,
-whereas unguaranteed baselines cross it for α ≥
+whereas unguaranteed baselines cross it for
 0.10.}]{figures/fig_m4_nominal_vs_empirical.png}}
-\caption{Nominal α versus empirical test risk (mean over households) for
-RC3 and baselines; the dashed line is y = x. RC3 remains below the
-diagonal in all panels, whereas unguaranteed baselines cross it for α ≥
-0.10.}
+\caption{Nominal \ensuremath{\alpha} versus empirical test risk (mean
+over households) for RC3 and baselines; the dashed line is y = x. RC3
+remains below the diagonal in all panels, whereas unguaranteed baselines
+cross it for \ensuremath{\alpha} \ensuremath{\ge} 0.10.}
 \end{figure}
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Expected decision
-cost versus the cost ratio ρ = c\_\{\textbackslash mathrm\{FA\}\} /
-c\_\{\textbackslash mathrm\{AB\}\} (left: UCI235 H=1, τ=40\%; right:
-London H=1, τ=40\%); RC3 at α=0.10 approaches the oracle-optimal cost
-for ρ ≥ 10.}]{figures/fig_m3_cost.png}}
-\caption{Expected decision cost versus the cost ratio ρ =
-\(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (left: UCI235 H=1, τ=40\%;
-right: London H=1, τ=40\%); RC3 at α=0.10 approaches the oracle-optimal
-cost for ρ ≥ 10.}
+cost versus the cost ratio = c\_\{\textbackslash mathrm\{FA\}\} /
+c\_\{\textbackslash mathrm\{AB\}\} (left: UCI235 H=1, =40\%; right:
+London H=1, =40\%); RC3 at =0.10 approaches the oracle-optimal cost for
+10.}]{figures/fig_m3_cost.png}}
+\caption{Expected decision cost versus the cost ratio \ensuremath{\rho}
+= \(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (left: UCI235 H=1,
+\ensuremath{\tau}=40\%; right: London H=1, \ensuremath{\tau}=40\%); RC3
+at \ensuremath{\alpha}=0.10 approaches the oracle-optimal cost for
+\ensuremath{\rho} \ensuremath{\ge} 10.}
 \end{figure}
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={End-to-end
 fallback: block-level nMAE of always-accept, always-fallback,
-oracle-safe and RC3 (α=0.10, 0.20) with seasonal-naive and persistence
+oracle-safe and RC3 (=0.10, 0.20) with seasonal-naive and persistence
 fallbacks.}]{figures/fig_m4_fallback.png}}
 \caption{End-to-end fallback: block-level nMAE of always-accept,
-always-fallback, oracle-safe and RC3 (α=0.10, 0.20) with seasonal-naive
-and persistence fallbacks.}
+always-fallback, oracle-safe and RC3 (\ensuremath{\alpha}=0.10, 0.20)
+with seasonal-naive and persistence fallbacks.}
 \end{figure}
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Test-quarter risk
-drift for RC3 (α=0.10, 0.20) and always-accept (UCI235 H=1; London H=1;
+drift for RC3 (=0.10, 0.20) and always-accept (UCI235 H=1; London H=1;
 UCI321 H=24).}]{figures/fig_m4_drift.png}}
-\caption{Test-quarter risk drift for RC3 (α=0.10, 0.20) and
-always-accept (UCI235 H=1; London H=1; UCI321 H=24).}
+\caption{Test-quarter risk drift for RC3 (\ensuremath{\alpha}=0.10,
+0.20) and always-accept (UCI235 H=1; London H=1; UCI321 H=24).}
 \end{figure}
 
 \begin{figure}
@@ -1387,22 +1509,23 @@ always-accept (UCI235 H=1; London H=1; UCI321 H=24).}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Failure boundary of
 the guarantee: exceedance rate under single-quarter calibration and
 cross-household mismatched calibration versus full per-household
-calibration (dashed line: δ =
+calibration (dashed line: =
 0.10).}]{figures/fig_m4_failure_boundary.png}}
 \caption{Failure boundary of the guarantee: exceedance rate under
 single-quarter calibration and cross-household mismatched calibration
-versus full per-household calibration (dashed line: δ = 0.10).}
+versus full per-household calibration (dashed line: \ensuremath{\delta}
+= 0.10).}
 \end{figure}
 
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Seed replication:
 acceptance and household exceedance rate for RC3 and baselines for seeds
-42, 43 and 44 (dots) in three settings; dashed line: δ =
+42, 43 and 44 (dots) in three settings; dashed line: =
 0.10.}]{figures/fig_m5_multiseed.png}}
 \caption{Seed replication: acceptance and household exceedance rate for
 RC3 and baselines for seeds 42, 43 and 44 (dots) in three settings;
-dashed line: δ = 0.10.}
+dashed line: \ensuremath{\delta} = 0.10.}
 \end{figure}
 
 \begin{figure}
