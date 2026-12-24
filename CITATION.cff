@@ -28,8 +28,12 @@ authors:
     given-names: Shiqi
     email: chuyunmu1124@163.com
     affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-23"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25584939"
+    description: "Zenodo archive of release v1.0.1"
 keywords:
   - selective forecasting
   - short-term load forecasting

@@ -1,5 +1,9 @@
 # RC3: Risk-Controlled Selective Short-Term Load Forecasting
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584939.svg)](https://doi.org/10.5281/zenodo.25584939)
+
+Archived release (v1.0.1): **DOI [10.5281/zenodo.25584939](https://doi.org/10.5281/zenodo.25584939)**
+
 Code, frozen result tables and figures for the manuscript **"Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration"** (Wei Peng, Hao Jiang, Jiaqi Li, Yunjie Gao, He Wang, Shiqi Huang; Harbin Institute of Information Technology).
 
 RC3 is a selective-forecasting layer: a difficulty score (relative quantile width `q_width`, out-of-fold error predictor `err_pred`, or volatility) is aggregated per decision block (12 h at H=1, 24 h at H=24); blocks are grouped by household × regime (Mondrian); a Learn-Then-Test procedure on a fixed score grid (binomial lower-tail p-values with Holm correction) selects the largest threshold whose accepted-set risk is certified at level α with probability ≥ 1−δ; blocks that cannot be certified are abstained and routed to a fallback (seasonal naive, persistence, q90).
