@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584938.svg)](https://doi.org/10.5281/zenodo.25584938)
 
-Archived releases (latest v1.0.3): **DOI [10.5281/zenodo.25584938](https://doi.org/10.5281/zenodo.25584938)** (concept DOI, all versions; v1.0.3: 10.5281/zenodo.25585523; v1.0.2: 10.5281/zenodo.25585155; v1.0.1: 10.5281/zenodo.25584939)
+Archived releases (latest v1.0.4): **DOI [10.5281/zenodo.25584938](https://doi.org/10.5281/zenodo.25584938)** (concept DOI, all versions; v1.0.4: 10.5281/zenodo.25585944; v1.0.3: 10.5281/zenodo.25585523; v1.0.2: 10.5281/zenodo.25585155; v1.0.1: 10.5281/zenodo.25584939)
 
 Code, frozen result tables and figures for the manuscript **"Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration"** (Wei Peng, Hao Jiang, Jiaqi Li, Yunjie Gao, He Wang, Shiqi Huang; Harbin Institute of Information Technology).
 
