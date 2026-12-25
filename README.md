@@ -4,7 +4,7 @@
 
 Archived releases (latest v1.0.4): **DOI [10.5281/zenodo.25584938](https://doi.org/10.5281/zenodo.25584938)** (concept DOI, all versions; v1.0.4: 10.5281/zenodo.25585944; v1.0.3: 10.5281/zenodo.25585523; v1.0.2: 10.5281/zenodo.25585155; v1.0.1: 10.5281/zenodo.25584939)
 
-Code, frozen result tables and figures for the manuscript **"Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration"** (Wei Peng, Hao Jiang, Jiaqi Li, Yunjie Gao, He Wang, Shiqi Huang; Harbin Institute of Information Technology).
+Code, frozen result tables and figures for the manuscript **"Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration"** (Peng Wei, Hao Jiang, Jiaqi Li, Yunjie Gao, He Wang, Shiqi Huang; Harbin Institute of Information Technology).
 
 RC3 is a selective-forecasting layer: a difficulty score (relative quantile width `q_width`, out-of-fold error predictor `err_pred`, or volatility) is aggregated per decision block (12 h at H=1, 24 h at H=24); blocks are grouped by household × regime (Mondrian); a Learn-Then-Test procedure on a fixed score grid (binomial lower-tail p-values with Holm correction) selects the largest threshold whose accepted-set risk is certified at level α with probability ≥ 1−δ; blocks that cannot be certified are abstained and routed to a fallback (seasonal naive, persistence, q90).
 
@@ -68,4 +68,4 @@ Seeds: UCI235 uses 42-46 (5 seeds); the multi-household grid uses 42-44 (3 seeds
 
 - Model checkpoints (`runs/`) and raw data are not included (several GB); they are available from the corresponding author on reasonable request.
 - No license file is included yet; the authors will add one.
-- Corresponding author: Wei Peng (weipeng@hrbiit.edu.cn), ORCID 0009-0007-7094-6466.
+- Corresponding author: Peng Wei (weipeng@hrbiit.edu.cn), ORCID 0009-0007-7094-6466.

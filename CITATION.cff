@@ -3,8 +3,8 @@ message: "If you use this code or these results, please cite the repository and 
 title: "RC3: Risk-Controlled Selective Short-Term Load Forecasting with Regime-Conditional Conformal Calibration (code and results)"
 type: software
 authors:
-  - family-names: Peng
-    given-names: Wei
+  - family-names: Wei
+    given-names: Peng
     email: weipeng@hrbiit.edu.cn
     orcid: "https://orcid.org/0009-0007-7094-6466"
     affiliation: "Harbin Institute of Information Technology, Harbin 150025, China"
