@@ -5,7 +5,7 @@
   11pt,
 ]{article}
 \usepackage{xcolor}
-\usepackage[margin=0.85in]{geometry}
+\usepackage[a4paper,margin=0.85in]{geometry}
 \usepackage{amsmath,amssymb}
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
@@ -78,7 +78,7 @@
 \usepackage{caption}
 \usepackage{needspace}
 \captionsetup{font=small,labelfont=bf,labelsep=colon}
-\AtBeginEnvironment{longtable}{\needspace{6\baselineskip}\footnotesize\setlength{\tabcolsep}{3pt}}
+\AtBeginEnvironment{longtable}{\footnotesize\setlength{\tabcolsep}{3pt}}
 \setlength{\LTpre}{6pt}
 \setlength{\LTpost}{6pt}
 \setlength{\emergencystretch}{2em}
@@ -118,7 +118,7 @@ chuyunmu1124@163.com (Shiqi Huang)
 
 \textbf{ORCID:} Wei Peng 0009-0007-7094-6466.
 
-\subsection{Abstract}\label{abstract}
+\section{Abstract}\label{abstract}
 
 \textbf{Purpose.} Selective short-term load forecasting accepts a
 forecast or abstains to a fallback, usually by ranking difficulty scores
@@ -155,7 +155,7 @@ deployment are exchangeable.
 \textbf{Keywords:} short-term load forecasting; selective prediction;
 conformal prediction; risk control; learn-then-test; abstention.
 
-\subsection{1 Introduction}\label{introduction}
+\section{1 Introduction}\label{introduction}
 
 Short-term load forecasting (STLF) underpins unit commitment, demand
 response, and increasingly the automatic dispatch of household
@@ -245,7 +245,7 @@ This paper makes four contributions:
   seasonal naive (UCI321 H=24 for TCN/LSTM).
 \end{enumerate}
 
-\subsection{2 Related Work}\label{related-work}
+\section{2 Related Work}\label{related-work}
 
 \textbf{Selective prediction and reject option.} Selective
 classification and learning with a reject option are well studied {[}6,
@@ -295,9 +295,9 @@ forecasting has its own line of work {[}40{]}; we use DLinear, TCN and
 LSTM as backbones to show that the guarantee is not tied to a specific
 architecture, and we report Diebold--Mariano tests across backbones.
 
-\subsection{3 Problem Setup and Method}\label{problem-setup-and-method}
+\section{3 Problem Setup and Method}\label{problem-setup-and-method}
 
-\subsubsection{3.1 Setup and risk
+\subsection{3.1 Setup and risk
 definition}\label{setup-and-risk-definition}
 
 Fig. 1 summarizes the RC3 pipeline from the forecaster to the
@@ -331,7 +331,7 @@ P(\(R_{\mathrm{sel}}(\hat{\lambda}_g)\) \ensuremath{\le}
 for each group, under exchangeability of calibration and test blocks
 within the group.
 
-\subsubsection{3.2 Score}\label{score}
+\subsection{3.2 Score}\label{score}
 
 We consider five scores: (i) \textbf{q\_width}: relative width of a
 quantile head,
@@ -350,7 +350,7 @@ the multi-household study we use q\_width because it requires no
 out-of-fold retraining (5\ensuremath{\times} cost otherwise) and depends
 only on the forecaster's own quantile head.
 
-\subsubsection{3.3 Regime- and household-conditional LTT
+\subsection{3.3 Regime- and household-conditional LTT
 (RC3)}\label{regime--and-household-conditional-ltt-rc3}
 
 \textbf{Groups.} For a single household, groups are half-day
@@ -428,7 +428,7 @@ implement a CAP-style online update of \(\lambda\) on the test stream
 It is reported as a baseline, not as a guarantee: it has no
 finite-sample control under arbitrary drift.
 
-\subsubsection{3.4 Fallback and system-level
+\subsection{3.4 Fallback and system-level
 error}\label{fallback-and-system-level-error}
 
 When a block is abstained, the system returns a fallback forecast:
@@ -438,7 +438,7 @@ the mean over blocks of \(e_B\) (accepted) or \(e_B^{\mathrm{fb}}\)
 (abstained). We report accepted-block error, fallback error, and the net
 change relative to always-accept.
 
-\subsection{4 Experimental Setup}\label{experimental-setup}
+\section{4 Experimental Setup}\label{experimental-setup}
 
 \textbf{Datasets.} Table 1 summarizes the three datasets and the
 experimental configuration. (D1) UCI Individual Household Electric Power
@@ -511,9 +511,9 @@ deterministic given the seed apart from mini-batch shuffling. All result
 tables and figures are regenerated from frozen CSV caches whose SHA-256
 manifest (47 files) is distributed with the code.
 
-\subsection{5 Results and Discussion}\label{results-and-discussion}
+\section{5 Results and Discussion}\label{results-and-discussion}
 
-\subsubsection{5.1 Gating quality}\label{gating-quality}
+\subsection{5.1 Gating quality}\label{gating-quality}
 
 On UCI235, err\_pred is the best block-level gate (AUROC 0.764 at H=1
 \ensuremath{\tau}=10\%; 0.767 at H=24 \ensuremath{\tau}=30\%), followed
@@ -525,7 +525,7 @@ UCI321 H=1 and 0.625--0.740 on UCI321 H=24 (window-level AUROC is lower,
 therefore informative at the block level for all datasets except UCI321
 H=24 at \ensuremath{\tau}=10\% (0.625), which we report as a limitation.
 
-\subsubsection{5.2 UCI235: risk control on a single
+\subsection{5.2 UCI235: risk control on a single
 household}\label{uci235-risk-control-on-a-single-household}
 
 At H=1, \ensuremath{\tau}=40\%, \ensuremath{\delta}=0.10, RC3 accepts
@@ -552,7 +552,7 @@ decision unit is the block because the system accepts or abstains on
 whole blocks, i.e.~on one operational decision (a 12 h dispatch window
 at H=1 or a 24 h day-ahead nomination at H=24).
 
-\subsubsection{5.3 Multi-household: per-household
+\subsection{5.3 Multi-household: per-household
 guarantees}\label{multi-household-per-household-guarantees}
 
 \textbf{London H=1, \ensuremath{\tau}=40\%, \ensuremath{\delta}=0.10.}
@@ -599,7 +599,7 @@ hierarchically is the natural next step. Fig. 4 compares nominal
 diagonal in all panels, whereas the baselines cross it for
 \ensuremath{\alpha} \ensuremath{\ge} 0.10.
 
-\subsubsection{5.4 Ablations}\label{ablations}
+\subsection{5.4 Ablations}\label{ablations}
 
 On London H=1 \ensuremath{\tau}=40\% (Table 3): (i) \textbf{Fallback
 rule is the largest lever on worst-group risk}: replacing small-group
@@ -617,7 +617,7 @@ q\_width block AUROC 0.836 vs volatility 0.632; RC3 acceptance 0.447 vs
 0.316. (iv) Block length 12 h vs 24 h: 0.447 vs 0.426. (v) m=10 vs 30:
 0.475 vs 0.447, i.e.~FWER control is insensitive to grid size.
 
-\subsubsection{5.5 Decision cost}\label{decision-cost}
+\subsection{5.5 Decision cost}\label{decision-cost}
 
 Table 4 reports the expected cost \(C(\rho)\) =
 \ensuremath{\rho}\ensuremath{\cdot}acc\ensuremath{\cdot}risk +
@@ -639,7 +639,7 @@ practical rule is to set \ensuremath{\alpha} \ensuremath{\approx}
 approaches the oracle optimum for \ensuremath{\rho} \ensuremath{\ge} 10
 and is over-conservative for \ensuremath{\rho} \ensuremath{\le} 2.
 
-\subsubsection{5.6 End-to-end fallback}\label{end-to-end-fallback}
+\subsection{5.6 End-to-end fallback}\label{end-to-end-fallback}
 
 Table 5 reports system-level block error for six dataset
 \ensuremath{\times} horizon combinations. Accepted-block model error is
@@ -657,7 +657,7 @@ a risk-control layer, not an accuracy-improvement layer; system-level
 gains require a fallback that is competitive on hard blocks. Fig. 6
 shows the system-level errors of the three fallbacks.
 
-\subsubsection{5.7 Drift and the failure boundary of the
+\subsection{5.7 Drift and the failure boundary of the
 guarantee}\label{drift-and-the-failure-boundary-of-the-guarantee}
 
 \textbf{Quarter-level drift.} On UCI235 H=1 \ensuremath{\tau}=40\%, RC3
@@ -682,7 +682,7 @@ risk, reduced-calibration and cross-household mismatch results; Fig. 7
 shows the quarter-level drift and Fig. 8 the exceedance under reduced
 and mismatched calibration.
 
-\subsubsection{5.8 Statistical tests}\label{statistical-tests}
+\subsection{5.8 Statistical tests}\label{statistical-tests}
 
 Across-unit bootstrap 95\% CIs (1000 resamples) for RC3 risk: London H=1
 \ensuremath{\alpha}=0.10: 0.048 {[}0.039, 0.058{]},
@@ -712,7 +712,7 @@ to \ensuremath{-}19.0; 93--100\% of units better), but TCN/LSTM are
 differences are not significant. Backbone ranking is dataset-dependent;
 the guarantee holds for all three backbones.
 
-\subsubsection{5.9 Multi-seed replication and H=24 power
+\subsection{5.9 Multi-seed replication and H=24 power
 remedies}\label{multi-seed-replication-and-h24-power-remedies}
 
 The multi-household results in §5.3-5.4 were originally computed with a
@@ -764,7 +764,7 @@ report H=24 as a sample-size-limited regime and recommend longer series
 or rolling recalibration rather than window reallocation. Fig. 10
 compares standard and stride-12 issuance at H=24.
 
-\subsubsection{5.10 Why not a CQR-style width-quantile
+\subsection{5.10 Why not a CQR-style width-quantile
 gate?}\label{why-not-a-cqr-style-width-quantile-gate}
 
 A natural alternative to RC3 is to use the quantile interval itself as a
@@ -791,7 +791,7 @@ narrow enough on the hard blocks that dominate the tail. Calibrating the
 threshold on the accepted-set risk (RC3, with Mondrian groups, block
 aggregation and LTT) is therefore necessary, not cosmetic.
 
-\subsection{6 Discussion}\label{discussion}
+\section{6 Discussion}\label{discussion}
 
 \textbf{What RC3 buys.} The value of RC3 is not lower average error; it
 is a \emph{certificate}: with probability \ensuremath{\ge}
@@ -881,7 +881,7 @@ calibration is unsafe because the shrunken test window falls in the
 drift-heavy tail (UCI321 H=24 exceedance 26.7\%); longer series or
 rolling recalibration are needed.
 
-\subsection{7 Conclusion}\label{conclusion}
+\section{7 Conclusion}\label{conclusion}
 
 We formulated risk-controlled selective short-term load forecasting,
 proposed RC3 (regime- and household-conditional LTT thresholds on block
@@ -899,7 +899,7 @@ measurable (quarterly risk up to 0.227; mismatched exceedance up to
 calibration-size-aware group definitions, and learned fallbacks that are
 competitive on hard blocks.
 
-\subsection{Declarations}\label{declarations}
+\section{Declarations}\label{declarations}
 
 \textbf{Ethics approval and consent to participate.} Not applicable
 (public, anonymized datasets; no human subjects).
@@ -946,8 +946,9 @@ manuscript.
 
 \textbf{Acknowledgments.} Not applicable.
 
-\subsection{Tables}\label{tables}
+\section{Tables}\label{tables}
 
+\Needspace*{24\baselineskip}
 \textbf{Table 1.} Datasets and experimental configuration.
 
 {\def\LTcaptype{none} % do not increment counter
@@ -997,6 +998,7 @@ household; m=30 grid (q05-q95); \ensuremath{\delta}=0.10 primary (0.05
 sensitivity); \ensuremath{\alpha} in \{0.05, 0.10, 0.15, 0.20\};
 \ensuremath{\tau} in \{0.10, 0.20, 0.30, 0.40\}.
 
+\Needspace*{14\baselineskip}
 \textbf{Table 2.} Main results: acceptance (acc), test block risk (risk)
 and household-level exceedance rate (exc) at \ensuremath{\delta}=0.10.
 Entries are means over three seeds (42-44), three backbones and all
@@ -1064,6 +1066,7 @@ CQR-style width gate, grouped (cqr\_gate\_grouped) & 0.879 / 0.169 /
 \end{longtable}
 }
 
+\Needspace*{14\baselineskip}
 \textbf{Table 3.} Ablations on London H=1, \ensuremath{\tau}=40\%,
 \ensuremath{\delta}=0.10: acceptance / risk / household exceedance /
 worst-group exceedance.
@@ -1101,6 +1104,7 @@ score\_vol (volatility score) & 0.316 / 0.044 / 0.025 / 0.258 & 0.536 /
 \end{longtable}
 }
 
+\Needspace*{14\baselineskip}
 \textbf{Table 4.} Expected decision cost
 \(C(\rho)=\rho\cdot\mathrm{acc}\cdot\mathrm{risk}+(1-\mathrm{acc})\) for
 \ensuremath{\rho} = \(c_{\mathrm{FA}}\) / \(c_{\mathrm{AB}}\) (H=1,
@@ -1165,6 +1169,7 @@ London & empirical household \ensuremath{\alpha}=0.10 & 0.364 & 0.425 &
 \end{longtable}
 }
 
+\Needspace*{14\baselineskip}
 \textbf{Table 5.} End-to-end fallback: block-level nMAE of the model
 (all blocks), of each fallback on all blocks, and of the RC3 +
 persistence system (net change relative to always-accept).
@@ -1219,6 +1224,7 @@ UCI321 & 24 & 10\% & 0.074 & 0.075 & 0.082 & 0.134 & 0.326 / 0.058 /
 \end{longtable}
 }
 
+\Needspace*{24\baselineskip}
 \textbf{Table 6.} Drift and failure boundary (\ensuremath{\alpha}=0.10,
 \ensuremath{\delta}=0.10, main \ensuremath{\tau}; seed 42): risk by test
 quarter (Q1-Q4) and exceedance rate under full calibration,
@@ -1270,6 +1276,7 @@ UCI321 & 1 & 0.011 / 0.004 / 0.015 / 0.042 & 0.018 / 0.014 / 0.031 /
 \end{longtable}
 }
 
+\Needspace*{14\baselineskip}
 \textbf{Table 7.} Seed replication of RC3 on the multi-household grid
 (seeds 42 / 43 / 44; all 420 quantile-head models retrained per seed;
 entries acc / risk / exceedance at \ensuremath{\delta}=0.10).
@@ -1313,6 +1320,7 @@ UCI321 H=24 \ensuremath{\tau}=10\%, \ensuremath{\alpha}=0.20 & 0.680 /
 \end{longtable}
 }
 
+\Needspace*{14\baselineskip}
 \textbf{Table 8.} H=24 power remedies for RC3 (3-seed means,
 \ensuremath{\delta}=0.10): standard (cal 25\% / test 20\%, 24 h
 issuance), stride-12 (24 h forecast issued every 12 h, one decision
@@ -1365,6 +1373,7 @@ UCI321 & 10\% & 0.20 & cal40 & 0.621 & 0.142 & 0.181 & 0.219 \\
 \end{longtable}
 }
 
+\Needspace*{24\baselineskip}
 \textbf{Table 9.} Deployment guidance: when abstention is worth its
 cost, by cost ratio \ensuremath{\rho} = \(c_{\mathrm{FA}}\) /
 \(c_{\mathrm{AB}}\) (H=1; UCI235 and London, \ensuremath{\tau}=40\%;
@@ -1405,7 +1414,7 @@ at H=24 pair it with persistence fallback \\
 \end{longtable}
 }
 
-\subsection{Figures}\label{figures}
+\section{Figures}\label{figures}
 
 \begin{figure}
 \centering
@@ -1543,11 +1552,10 @@ fig\_m5\_cal40).}
 
 \clearpage
 
-\subsection{References}\label{references}
+\section{References}\label{references}
 
 {[}1{]} Inácio, R., Cerqueira, V., Barandas, M., Soares, C. (2026).
-Selective Time Series Forecasting via Metalearning. LNCS, Springer. DOI
-10.1007/978-3-032-41086-3\_37; arXiv:2606.23448.
+Selective Time Series Forecasting via Metalearning. LNCS, Springer. \url{https://doi.org/10.1007/978-3-032-41086-3_37}; arXiv:2606.23448.
 
 {[}2{]} Xie, J., Alsinglawi, B. S. (2026). Structure-Aware Graph
 Abstention for Reliable Selective Forecasting. arXiv:2610.08322.
@@ -1558,8 +1566,7 @@ arXiv:2602.04714.
 
 {[}4{]} Brusokas, J., Lilliu, F., Tirupathi, S., Pedersen, T. B. (2025).
 Selective-HeatFlex: Selective Forecasting of Heat Pump Flexibility using
-Model Confidence. Proc. 16th ACM e-Energy, 191--207. DOI
-10.1145/3679240.3734616.
+Model Confidence. Proc. 16th ACM e-Energy, 191--207. \url{https://doi.org/10.1145/3679240.3734616}.
 
 {[}5{]} Xu, Y., Guo, W., Wei, Z. (2025). Selective Conformal Risk
 Control. arXiv:2512.12844.
@@ -1570,7 +1577,7 @@ Neural Network Benchmarks for Selective Classification. DMLR
 
 {[}7{]} Hendrickx, K., Perini, L., Van der Plas, D., Meert, W., Davis,
 J. (2024). Machine learning with a reject option: a survey. Machine
-Learning 113:3073--3110. DOI 10.1007/s10994-024-06534-x.
+Learning 113:3073--3110. \url{https://doi.org/10.1007/s10994-024-06534-x}.
 
 {[}8{]} Hasan, M., Abdar, M., Khosravi, A., Aickelin, U., Lio', P.
 (2023). Survey on Leveraging Uncertainty Estimation Towards Trustworthy
@@ -1594,7 +1601,7 @@ arXiv:2107.07511.
 
 {[}13{]} Barber, R. F., Candès, E. J., Ramdas, A., Tibshirani, R. J.
 (2023). Conformal prediction beyond exchangeability. Annals of
-Statistics. DOI 10.1214/23-AOS2276.
+Statistics. \url{https://doi.org/10.1214/23-AOS2276}.
 
 {[}14{]} Gibbs, I., Candès, E. (2021). Adaptive Conformal Inference
 Under Distribution Shift. NeurIPS 2021; arXiv:2106.00170.
@@ -1604,7 +1611,7 @@ Prediction with Arbitrary Distribution Shifts. Journal of Machine
 Learning Research 25(162):1--36; arXiv:2208.08401.
 
 {[}16{]} Xu, C., Xie, Y. (2023). Conformal Prediction for Time Series.
-IEEE TPAMI. DOI 10.1109/TPAMI.2023.3272339 (ICML 2021 version:
+IEEE TPAMI. \url{https://doi.org/10.1109/TPAMI.2023.3272339} (ICML 2021 version:
 arXiv:2010.09107).
 
 {[}17{]} Stankevičiūtė, K., Alaa, A. M., van der Schaar, M. (2021).
@@ -1619,41 +1626,35 @@ Algorithm for Online Selective Conformal Prediction with FCR Control.
 Journal of Machine Learning Research 26(287):1--74; arXiv:2403.07728.
 
 {[}20{]} Bao, Y., Huo, Y., Ren, H., Zou, C. (2024). Selective conformal
-inference with false coverage-statement rate control. Biometrika. DOI
-10.1093/biomet/asae010.
+inference with false coverage-statement rate control. Biometrika. \url{https://doi.org/10.1093/biomet/asae010}.
 
 {[}21{]} Jin, Y., Ren, Z. (2024). Confidence on the Focal: Conformal
 Prediction with Selection-Conditional Coverage. arXiv:2403.03868.
 
 {[}22{]} Yu, Q., Cao, Z., Wang, R., Yang, Z., Deng, L., Hu, M., Luo, Y.,
 Zhou, X. (2025). Dual-splitting conformal prediction for multi-step time
-series forecasting. Applied Soft Computing 184(B):113825. DOI
-10.1016/j.asoc.2025.113825.
+series forecasting. Applied Soft Computing 184(B):113825. \url{https://doi.org/10.1016/j.asoc.2025.113825}.
 
 {[}23{]} Suresh, V., Swain, A., Revathi, B. S., Guerrero, J. M. (2025).
 Mamba based adaptive conformal inference for probabilistic short-term
-load forecasting. Knowledge-Based Systems 328:114222. DOI
-10.1016/j.knosys.2025.114222.
+load forecasting. Knowledge-Based Systems 328:114222. \url{https://doi.org/10.1016/j.knosys.2025.114222}.
 
 {[}24{]} Yu, D., Xu, R., Jiang, L., Wang, G. (2026). EnergyMamba: An
 Uncertainty-Aware Graph-Enhanced Selective State Space Model for Energy
-Consumption Prediction. KDD 2026, 12727--12738. DOI
-10.1145/3770855.3818841.
+Consumption Prediction. KDD 2026, 12727--12738. \url{https://doi.org/10.1145/3770855.3818841}.
 
 {[}25{]} Wang, Z., Wen, Q., Zhang, C., Sun, L., Wang, Y. (2024).
 DiffLoad: Uncertainty Quantification in Electrical Load Forecasting With
-the Diffusion Model. IEEE Trans. Power Systems. DOI
-10.1109/TPWRS.2024.3449032.
+the Diffusion Model. IEEE Trans. Power Systems. \url{https://doi.org/10.1109/TPWRS.2024.3449032}.
 
 {[}26{]} Kaur, D., Islam, S. N., Mahmud, M. A., Haque, M. E., Dong, Z.
 Y. (2022). Energy forecasting in smart grid systems: recent advancements
 in probabilistic deep learning. IET Generation, Transmission \&
-Distribution 16(22):4461--4479. DOI 10.1049/gtd2.12603.
+Distribution 16(22):4461--4479. \url{https://doi.org/10.1049/gtd2.12603}.
 
 {[}27{]} Zhou, L., Zhou, Y., Liu, L., Zhao, X. (2024). A comparative
 study of different deep learning methods for time-series probabilistic
-residential load power forecasting. Frontiers in Energy Research. DOI
-10.3389/fenrg.2024.1490152.
+residential load power forecasting. Frontiers in Energy Research. \url{https://doi.org/10.3389/fenrg.2024.1490152}.
 
 {[}28{]} Emami, P., Sahu, A., Graf, P. (2023). BuildingsBench: A
 Large-Scale Dataset of 900K Buildings and Benchmark for Short-Term Load
@@ -1662,42 +1663,40 @@ Forecasting. NeurIPS 2023 Datasets \& Benchmarks; arXiv:2307.00142.
 {[}29{]} Moosbrugger, L., Seiler, V., Wohlgenannt, P., Hegenbart, S.,
 Ristov, S., Eder, E., Kepplinger, P. (2026). Load forecasting for
 households and energy communities: Are deep learning models worth the
-effort? Next Energy. DOI 10.1016/j.nxener.2026.100851.
+effort? Next Energy. \url{https://doi.org/10.1016/j.nxener.2026.100851}.
 
 {[}30{]} Wolff, M., Olivares, K. G., Oreshkin, B., Ruan, S., Yang, S.,
 Katoch, A., Ramasubramanian, S., Zhang, Y. (2024). SPADE: Split Peak
 Attention Decomposition. arXiv:2411.05852.
 
 {[}31{]} Zeng, A., Chen, M., Zhang, L., Xu, Q. (2023). Are Transformers
-Effective for Time Series Forecasting? AAAI 37(9). DOI
-10.1609/aaai.v37i9.26317.
+Effective for Time Series Forecasting? AAAI 37(9). \url{https://doi.org/10.1609/aaai.v37i9.26317}.
 
 {[}32{]} Ughi, R., Lomurno, E., Matteucci, M. (2024). Two Steps Forward
 and One Behind: Rethinking Time Series Forecasting with Deep Learning.
-LNCS, Springer. DOI 10.1007/978-3-031-53969-5\_34.
+LNCS, Springer. \url{https://doi.org/10.1007/978-3-031-53969-5_34}.
 
 {[}33{]} Wu, L., Fu, S., Luo, Y., Xu, M. (2023). SecTCN:
 Privacy-Preserving Short-Term Residential Electrical Load Forecasting.
-IEEE Trans. Industrial Informatics. DOI 10.1109/TII.2023.3292532.
+IEEE Trans. Industrial Informatics. \url{https://doi.org/10.1109/TII.2023.3292532}.
 
 {[}34{]} Amara-Ouali, Y., Hamrouche, B., Principato, G., Goude, Y.
 (2025). Quantifying the Uncertainty of Electric Vehicle Charging with
 Probabilistic Load Forecasting. World Electric Vehicle Journal 16(2):88.
-DOI 10.3390/wevj16020088.
+\url{https://doi.org/10.3390/wevj16020088}.
 
 {[}35{]} Matulin, L., Capuder, T., Plavšić, T. (2024). Short-Term
 Probabilistic Load Forecasting Based on Conformalized Quantile
-Regression. Energy Proceedings. DOI 10.46855/energy-proceedings-10898.
+Regression. Energy Proceedings. \url{https://doi.org/10.46855/energy-proceedings-10898}.
 
 {[}36{]} Zhou, Y., Gao, L., Zhang, X. (2025). A novel residential
 electricity load prediction algorithm based on hybrid seasonal
-decomposition and deep learning models. IJETP 20(5):1--23. DOI
-10.1504/IJETP.2025.146888.
+decomposition and deep learning models. IJETP 20(5):1--23. \url{https://doi.org/10.1504/IJETP.2025.146888}.
 
 {[}37{]} Zhang, Y., Shu, Q., Ding, F., Liu, F., Jiang, S., Wu, W.
 (2025). Incorporated flexible load forecasting based on non-intrusive
 load monitoring: a TCN-based meta learning approach. Frontiers in Energy
-Research. DOI 10.3389/fenrg.2025.1519053.
+Research. \url{https://doi.org/10.3389/fenrg.2025.1519053}.
 
 {[}38{]} Liang, H., Peng, L., Sun, J. (2024). Selective Classification
 Under Distribution Shifts. arXiv:2405.05160.
@@ -1708,19 +1707,18 @@ via Training Dynamics. TMLR 2025; arXiv:2205.13532.
 
 {[}40{]} Trull-Domínguez, Ó., García-Díaz, J. C., Troncoso, A. (2021).
 One-day-ahead electricity demand forecasting in holidays using
-discrete-interval moving seasonalities. Energy. DOI
-10.1016/j.energy.2021.120966.
+discrete-interval moving seasonalities. Energy. \url{https://doi.org/10.1016/j.energy.2021.120966}.
 
 {[}41{]} Smyl, S., Oreshkin, B. N., Pełka, P., Dudek, G. (2025).
 Any-quantile probabilistic forecasting of short-term electricity demand.
-Information Fusion. DOI 10.1016/j.inffus.2025.103637.
+Information Fusion. \url{https://doi.org/10.1016/j.inffus.2025.103637}.
 
 {[}42{]} Brusokas, J., Tirupathi, S., Pedersen, T. B. (2026). FiTEM:
 Fine-Tuning Time-Series Foundation Models for Selective Forecasting.
-LNCS, 181--195. DOI 10.1007/978-3-032-15535-1\_12.
+LNCS, 181--195. \url{https://doi.org/10.1007/978-3-032-15535-1_12}.
 
 {[}43{]} Borrotti, M. (2024). Quantifying Uncertainty with Conformal
 Prediction for Heating and Cooling Load Forecasting in Building
-Performance Simulation. Energies 17(17):4348. DOI 10.3390/en17174348.
+Performance Simulation. Energies 17(17):4348. \url{https://doi.org/10.3390/en17174348}.
 
 \end{document}
